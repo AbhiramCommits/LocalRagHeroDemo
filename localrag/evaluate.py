@@ -66,14 +66,16 @@ def eval_retrieval(
             latencies.append((time.perf_counter() - t0) * 1000.0)
             retrieved = [h.chunk.doc_id for h in hits]
             expected = set(q["expected_doc_ids"])
-            first_rank = None
-            for rank, doc_id in enumerate(retrieved, start=1):
-                if doc_id in expected:
-                    first_rank = rank
-                    break
+            # With expected sections, the right document on the wrong page is a miss.
+            sections = set(q.get("expected_sections", []))
+            relevant = [
+                h.chunk.doc_id in expected and (not sections or h.chunk.section in sections)
+                for h in hits
+            ]
+            first_rank = relevant.index(True) + 1 if any(relevant) else None
             reciprocal_ranks.append(1.0 / first_rank if first_rank else 0.0)
             for k in k_values:
-                if any(d in expected for d in retrieved[:k]):
+                if any(relevant[:k]):
                     recalls[k] += 1
             per_q[q["id"]] = {
                 "retrieved_doc_ids": retrieved,

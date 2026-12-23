@@ -215,7 +215,7 @@ class TransformersBackend:
     def __init__(
         self,
         model_id: str | None = None,
-        device: str = "auto",
+        device: str | None = None,
         device_map: str | None = None,
         max_new_tokens: int = 320,
         settings: Settings | None = None,
@@ -229,7 +229,7 @@ class TransformersBackend:
         self.load_error: str | None = None
         self._model = None
         self._tokenizer = None
-        self._init_model(device)
+        self._init_model(device or self.settings.device)
 
     def _init_model(self, device: str) -> None:
         try:

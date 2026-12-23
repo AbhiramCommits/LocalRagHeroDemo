@@ -16,7 +16,7 @@ from pathlib import Path
 import yaml
 
 _HEADING_RE = re.compile(r"^(#{2})\s+(.*)$")
-_SECTION_CODE_RE = re.compile(r"^§\s*([0-9A-Za-z.]+)\s*(.*)$")
+_SECTION_CODE_RE = re.compile(r"^§\s*([0-9A-Za-z.-]+)\s*(.*)$")
 
 
 @dataclass
