@@ -50,6 +50,10 @@ def eval_retrieval(
 
     results: dict[str, dict] = {}
     per_question: dict[str, dict] = {}
+    # A cached query embedding would make every config after the first look instant.
+    cache_queries, retriever.cache_queries = retriever.cache_queries, False
+    if scored:
+        retriever.search(scored[0]["question"], k=k_max, config="hybrid_rrf")
 
     for config in configs:
         recalls = {k: 0 for k in k_values}
@@ -81,10 +85,12 @@ def eval_retrieval(
             **{f"recall@{k}": round(recalls[k] / n, 4) for k in k_values},
             "mrr": round(sum(reciprocal_ranks) / n, 4),
             "mean_latency_ms": round(statistics.fmean(latencies), 3) if latencies else None,
+            "p50_latency_ms": round(_percentile(latencies, 50), 3) if latencies else None,
             "p95_latency_ms": round(_percentile(latencies, 95), 3) if latencies else None,
             "n_questions": len(scored),
         }
         per_question[config] = per_q
+    retriever.cache_queries = cache_queries
 
     best = max(configs, key=lambda c: (results[c]["mrr"], results[c].get("recall@3", 0)))
     index_meta_path = settings.path("index_dir") / "meta.json"
@@ -102,6 +108,7 @@ def eval_retrieval(
         "n_questions_skipped_no_gold": skipped,
         "best_config_by_mrr": best,
         "index_meta": index_meta,
+        "query_device": retriever.embedder.device,
         "configs": results,
         "per_question": per_question,
     }
@@ -158,11 +165,21 @@ def score_result(result, q: dict) -> dict:
         else None
     )
     refused = bool(getattr(result, "refused", False))
-    refusal_correct = (1.0 if refused else 0.0) if q["category"] == "refusal" else None
+    error = getattr(result, "error", "")
+    # A crashed backend is not a correct refusal.
+    refusal_correct = float(refused and not error) if q["category"] == "refusal" else None
+
+    # Citations the model wrote itself; `citations` also holds ones derived from word overlap.
+    named = set(_DOC_ID_RE.findall(getattr(result, "answer", "")))
+    explicit = (len(named & expected_docs) / len(named) if named else 0.0) if expected_docs else None
+    chose_tool = any(t.get("chosen_by") == "model" for t in getattr(result, "transcript", []))
 
     return {
         "substring_match": substring_match,
         "citation_precision": precision,
+        "explicit_citation_precision": explicit,
+        "llm_chose_a_tool": float(chose_tool),
+        "error": error,
         "tool_coverage": coverage,
         "refusal_correct": refusal_correct,
         "n_tool_calls": len(used_tools),
@@ -181,6 +198,11 @@ def _aggregate(rows: list[dict]) -> dict:
     return {
         "answer_substring_match": mean_of("substring_match"),
         "citation_precision": mean_of("citation_precision"),
+        "explicit_citation_precision": mean_of("explicit_citation_precision"),
+        "llm_chose_a_tool": mean_of("llm_chose_a_tool"),
+        "errors": sum(1 for r in rows if r["error"]),
+        "p50_latency_s": round(_percentile([r["latency_s"] for r in rows], 50), 4),
+        "p95_latency_s": round(_percentile([r["latency_s"] for r in rows], 95), 4),
         "expected_tool_coverage": mean_of("tool_coverage"),
         "mean_tool_calls": round(
             statistics.fmean([r["n_tool_calls"] for r in rows]), 4
@@ -253,10 +275,11 @@ def write_agent_markdown(report: dict, out: str | Path = "results/agent_eval.md"
         lines.append(f"## Backend `{backend}` (device `{block.get('device')}`)")
         lines.append("")
         lines.append(
-            "| Mode | Answer substring match | Citation precision | Expected-tool coverage | "
-            "Correct refusal | Mean tool calls | Mean latency (s) |"
+            "| Mode | Answer substring match | Citation precision | Cited by the model | "
+            "Expected-tool coverage | Model chose a tool | Correct refusal | Errors | "
+            "Mean tool calls | Latency p50 / p95 (s) |"
         )
-        lines.append("| --- | --- | --- | --- | --- | --- | --- |")
+        lines.append("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
 
         def _fmt(v, pct=False):
             if v is None:
@@ -270,8 +293,10 @@ def write_agent_markdown(report: dict, out: str | Path = "results/agent_eval.md"
             o = m["overall"]
             lines.append(
                 f"| {mode} | {_fmt(o['answer_substring_match'])} | {_fmt(o['citation_precision'])} | "
-                f"{_fmt(o['expected_tool_coverage'])} | {_fmt(m.get('correct_refusal_rate'))} | "
-                f"{_fmt(o['mean_tool_calls'])} | {_fmt(o['mean_latency_s'])} |"
+                f"{_fmt(o['explicit_citation_precision'])} | {_fmt(o['expected_tool_coverage'])} | "
+                f"{_fmt(o['llm_chose_a_tool'])} | {_fmt(m.get('correct_refusal_rate'))} | "
+                f"{o['errors']} | {_fmt(o['mean_tool_calls'])} | "
+                f"{_fmt(o['p50_latency_s'])} / {_fmt(o['p95_latency_s'])} |"
             )
         lines.append("")
         lines.append("Per category (agentic):")
@@ -298,7 +323,7 @@ def write_retrieval_markdown(
     path = Path(out)
     path.parent.mkdir(parents=True, exist_ok=True)
     k_values = report["k_values"]
-    header = "| Config | " + " | ".join(f"Recall@{k}" for k in k_values) + " | MRR | Mean latency (ms) | P95 (ms) |"
+    header = "| Config | " + " | ".join(f"Recall@{k}" for k in k_values) + " | MRR | P50 (ms) | P95 (ms) |"
     sep = "| --- | " + " | ".join("---" for _ in k_values) + " | --- | --- | --- |"
     lines = [
         "# Retrieval evaluation",
@@ -320,14 +345,13 @@ def write_retrieval_markdown(
         row = f"| `{config}` | " + " | ".join(
             f"{m[f'recall@{k}']:.3f}" for k in k_values
         )
-        row += f" | {m['mrr']:.3f} | {m['mean_latency_ms']} | {m['p95_latency_ms']} |"
+        row += f" | {m['mrr']:.3f} | {m['p50_latency_ms']} | {m['p95_latency_ms']} |"
         lines.append(row)
     lines.append("")
     best = report["best_config_by_mrr"]
     if best != "hybrid_rrf_recency":
         lines.append(
-            f"> **Honest note:** on this corpus/host the best measured config was "
-            f"`{best}`, not `hybrid_rrf_recency`. Reported as measured; not tuned to look good."
+            f"The best config on this corpus was `{best}`, not `hybrid_rrf_recency`."
         )
         lines.append("")
     if previous is not None:

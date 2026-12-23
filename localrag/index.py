@@ -125,8 +125,10 @@ def build_index(
     corpus_dir: str = "data/corpus",
 ) -> IndexMeta:
     """Embed ``chunks``, build the index, persist it and return the metadata."""
+    embedder.encode(["warm up"], use_cache=False)
     start = time.perf_counter()
-    vectors = embedder.encode([c.text for c in chunks], batch_size=32)
+    # Not cached: vectors computed earlier on another device would hide the real cost.
+    vectors = embedder.encode([c.text for c in chunks], batch_size=32, use_cache=False)
     index = VectorIndex(dim=embedder.dim, backend="numpy")
     index.build(vectors, chunks)
     elapsed = time.perf_counter() - start

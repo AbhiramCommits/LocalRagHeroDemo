@@ -60,6 +60,7 @@ class HybridRetriever:
         self.index = index
         self.embedder = embedder
         self.chunks: list[Chunk] = index.chunks
+        self.cache_queries = True
         self.rrf_k = rrf_k if rrf_k is not None else self.settings.rrf_k
         self.recency_weight = (
             recency_weight if recency_weight is not None else self.settings.recency_weight
@@ -121,7 +122,7 @@ class HybridRetriever:
 
     # ------------------------------------------------------------------ #
     def dense_ranking(self, query: str, n: int) -> list[tuple[int, float]]:
-        qv = self.embedder.encode([query], use_cache=True)[0]
+        qv = self.embedder.encode([query], use_cache=self.cache_queries)[0]
         return self.index.search(qv, n)
 
     def bm25_ranking(self, query: str, n: int) -> list[tuple[int, float]]:
@@ -156,8 +157,8 @@ class HybridRetriever:
             return []
         n = pool or max(k * 4, 20)
 
-        dense = self.dense_ranking(query, n)
-        sparse = self.bm25_ranking(query, n)
+        dense = self.dense_ranking(query, n) if config != "bm25_only" else []
+        sparse = self.bm25_ranking(query, n) if config != "dense_only" else []
         dense_scores = dict(dense)
         bm25_scores = dict(sparse)
         dense_ranks = {i: r + 1 for r, (i, _) in enumerate(dense)}

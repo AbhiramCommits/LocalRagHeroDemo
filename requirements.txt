@@ -5,6 +5,7 @@ rich>=13.7
 pyyaml>=6.0
 numpy>=1.26
 rank-bm25>=0.2.2
+requests>=2.31
 
 # Retrieval + local inference (installed for the hero demo; CPU/Apple-Silicon/CUDA)
 faiss-cpu>=1.8

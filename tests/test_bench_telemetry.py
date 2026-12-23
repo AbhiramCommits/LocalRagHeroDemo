@@ -65,3 +65,19 @@ def test_bench_markdown_renders_skips(tmp_path, settings):
     text = path.read_text(encoding="utf-8")
     assert "extractive_cpu" in text
     assert "not_measured_on_this_host" in text
+
+
+def test_batch_config_batches_distinct_prompts():
+    from localrag.backends import Generation, GenStats
+    from localrag.bench import _generate_all
+
+    seen = []
+
+    class Batched:
+        def generate_batch(self, prompts, max_tokens):
+            seen.append(prompts)
+            return [Generation("x", GenStats(completion_tokens=3)) for _ in prompts]
+
+    results = _generate_all(Batched(), [["a", "b"], ["c", "d"]], 8, 1)
+    assert seen == [["a", "b"], ["c", "d"]]
+    assert [len(latencies) for _, latencies, _ in results] == [2, 2]

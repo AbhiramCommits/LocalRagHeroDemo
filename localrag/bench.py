@@ -1,10 +1,12 @@
 """Benchmark harness.
 
-Runs a fixed 12-prompt shop-floor workload (short + long questions) once per
-config and records tokens/sec, time-to-first-token, p50/p95/mean latency and peak
+Runs a fixed 12-prompt shop-floor workload (short + long questions, without
+retrieved context) and records decode tokens/sec per request, total throughput,
+time-to-first-token, p50/p95/mean latency and peak
 VRAM (via :class:`~localrag.telemetry.GpuMonitor`), plus the index/embedding build
-time. Three repetitions per config with the first warm-up discarded; mean ± stdev
-are reported.
+time. Three repetitions per config after a discarded warm-up; mean ± stdev are
+reported. VRAM is what NVML reports for the whole card, so a vLLM server running
+on the same GPU counts towards every config.
 
 Configs that the current host cannot support are *skipped* and recorded as
 ``status="not_measured_on_this_host"`` with the reason — never fabricated.
@@ -12,10 +14,12 @@ Configs that the current host cannot support are *skipped* and recorded as
 
 from __future__ import annotations
 
+import gc
 import json
 import platform
 import statistics
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -29,6 +33,7 @@ CONFIGS = (
     "hf_cuda_fp16",
     "hf_cuda_fp16_batch4",
     "endpoint_vllm_or_nim",
+    "endpoint_concurrency4",
 )
 
 # 12 prompts: a mix of short, long, numeric, supersede and refusal questions.
@@ -77,10 +82,11 @@ def _config_availability(config: str, settings: Settings) -> tuple[bool, str, di
         if not torch.get("cuda_available"):
             return False, "no CUDA device on this host", {}
         return True, "", {"backend": "transformers", "device": "cuda", "batch": 4}
-    if config == "endpoint_vllm_or_nim":
+    if config in ("endpoint_vllm_or_nim", "endpoint_concurrency4"):
         if not settings.endpoint:
             return False, "LOCALRAG_ENDPOINT is not set (no vLLM/NIM server configured)", {}
-        return True, "", {"backend": "openai_compat"}
+        concurrency = 4 if config == "endpoint_concurrency4" else 1
+        return True, "", {"backend": "openai_compat", "concurrency": concurrency}
     return False, f"unknown config {config}", {}
 
 
@@ -105,6 +111,7 @@ def _run_config(
         return {"status": "not_measured_on_this_host", "reason": reason}
 
     batch = kwargs.get("batch", 1)
+    concurrency = kwargs.get("concurrency", 1)
     backend = _make_backend(config, settings, dict(kwargs))
     if hasattr(backend, "available") and not backend.available:
         return {
@@ -118,43 +125,46 @@ def _run_config(
     # Warm-up (discarded).
     for _ in range(warmup):
         try:
-            _generate(backend, WORKLOAD[0], max_tokens, batch)
+            backend.generate(WORKLOAD[0], max_tokens=max_tokens, stream=True)
         except Exception as exc:  # pragma: no cover
             return {"status": "not_measured_on_this_host", "reason": f"warmup failed: {exc}"}
 
-    per_rep_latency: list[float] = []
-    per_rep_tps: list[float] = []
-    per_rep_ttft: list[float] = []
+    groups = [WORKLOAD[i : i + batch] for i in range(0, len(WORKLOAD), batch)]
+    rep_tps: list[float] = []
+    rep_ttft: list[float] = []
+    rep_throughput: list[float] = []
     all_latency: list[float] = []
     errors = 0
 
     monitor = GpuMonitor()
     with monitor:
         for _rep in range(repetitions):
-            rep_lat: list[float] = []
-            rep_tps: list[float] = []
-            rep_ttft: list[float] = []
-            for prompt in WORKLOAD:
-                t0 = time.perf_counter()
-                try:
-                    gen = _generate(backend, prompt, max_tokens, batch)
-                except Exception:
-                    errors += 1
-                    continue
-                lat = (time.perf_counter() - t0) * 1000.0
-                rep_lat.append(lat)
-                all_latency.append(lat)
-                stats = gen["stats"]
-                if stats.get("tokens_per_s") is not None:
-                    rep_tps.append(float(stats["tokens_per_s"]))
-                if stats.get("ttft_s") is not None:
-                    rep_ttft.append(float(stats["ttft_s"]))
-            if rep_lat:
-                per_rep_latency.append(statistics.fmean(rep_lat))
-            if rep_tps:
-                per_rep_tps.append(statistics.fmean(rep_tps))
-            if rep_ttft:
-                per_rep_ttft.append(statistics.fmean(rep_ttft))
+            tps: list[float] = []
+            ttft: list[float] = []
+            tokens = 0
+            started = time.perf_counter()
+            for generations, latencies, failed in _generate_all(
+                backend, groups, max_tokens, concurrency
+            ):
+                errors += failed
+                all_latency.extend(latencies)
+                for gen in generations:
+                    tokens += gen.stats.completion_tokens
+                    if gen.stats.tokens_per_s is not None:
+                        tps.append(gen.stats.tokens_per_s)
+                    if gen.stats.ttft_s is not None:
+                        ttft.append(gen.stats.ttft_s)
+            rep_throughput.append(tokens / (time.perf_counter() - started))
+            if tps:
+                rep_tps.append(statistics.fmean(tps))
+            if ttft:
+                rep_ttft.append(statistics.fmean(ttft))
+
+    def mean_stdev(values: list[float], digits: int) -> dict:
+        return {
+            "mean": round(statistics.fmean(values), digits) if values else None,
+            "stdev": _stdev(values),
+        }
 
     gpu = monitor.summary()
     result: dict = {
@@ -162,17 +172,13 @@ def _run_config(
         "device": device,
         "model": model,
         "batch": batch,
+        "concurrency": concurrency,
         "n_prompts": len(WORKLOAD),
         "n_calls": len(all_latency),
         "errors": errors,
-        "tokens_per_s": {
-            "mean": round(statistics.fmean(per_rep_tps), 3) if per_rep_tps else None,
-            "stdev": _stdev(per_rep_tps),
-        },
-        "ttft_s": {
-            "mean": round(statistics.fmean(per_rep_ttft), 4) if per_rep_ttft else None,
-            "stdev": _stdev(per_rep_ttft),
-        },
+        "tokens_per_s": mean_stdev(rep_tps, 3),
+        "throughput_tokens_per_s": mean_stdev(rep_throughput, 3),
+        "ttft_s": mean_stdev(rep_ttft, 4),
         "latency_ms": {
             "mean": round(statistics.fmean(all_latency), 3) if all_latency else None,
             "p50": _pct(all_latency, 50),
@@ -181,31 +187,43 @@ def _run_config(
         "peak_vram_mb": gpu.peak_memory_used_mb,
         "gpu": gpu.as_dict(),
     }
+    del backend
+    _free_gpu()
     return result
 
 
-def _generate(backend: object, prompt: str, max_tokens: int, batch: int) -> dict:
-    """Generate, supporting a simple batch-of-N path for the batch config."""
-    if batch > 1 and hasattr(backend, "generate"):
-        # Run `batch` identical prompts in one call to exercise batching on GPU.
-        prompts = [prompt] * batch
-        results = []
+def _generate_all(
+    backend: object, groups: list[list[str]], max_tokens: int, concurrency: int
+) -> list[tuple[list, list[float], int]]:
+    """Run every group; returns (generations, latencies in ms, failed prompts) per group."""
+
+    def one(prompts: list[str]) -> tuple[list, list[float], int]:
         t0 = time.perf_counter()
-        for p in prompts:
-            gen = backend.generate(p, max_tokens=max_tokens, stream=True)  # type: ignore[attr-defined]
-            results.append(gen)
-        wall = time.perf_counter() - t0
-        completion = sum(getattr(r.stats, "completion_tokens", 0) for r in results)
-        return {
-            "text": results[0].text,
-            "stats": {
-                "tokens_per_s": round(completion / wall, 3) if wall > 0 else None,
-                "ttft_s": getattr(results[0].stats, "ttft_s", None),
-                "completion_tokens": completion,
-            },
-        }
-    gen = backend.generate(prompt, max_tokens=max_tokens, stream=True)  # type: ignore[attr-defined]
-    return {"text": gen.text, "stats": gen.stats.as_dict()}
+        try:
+            if len(prompts) > 1:
+                generations = backend.generate_batch(prompts, max_tokens=max_tokens)
+            else:
+                generations = [backend.generate(prompts[0], max_tokens=max_tokens, stream=True)]
+        except Exception:
+            return [], [], len(prompts)
+        # Every prompt of a batch waits for the whole batch.
+        return generations, [(time.perf_counter() - t0) * 1000.0] * len(prompts), 0
+
+    if concurrency == 1:
+        return [one(g) for g in groups]
+    with ThreadPoolExecutor(max_workers=concurrency) as pool:
+        return list(pool.map(one, groups))
+
+
+def _free_gpu() -> None:
+    """Release a finished model so it does not count towards the next config's VRAM."""
+    try:
+        import torch
+    except ImportError:
+        return
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
 
 
 # --------------------------------------------------------------------------- #
@@ -282,26 +300,29 @@ def write_bench_markdown(report: dict, out: str | Path = "results/benchmarks.md"
         f"{report['workload']['repetitions']} reps (1 warm-up discarded), "
         f"max_new_tokens={report['workload']['max_new_tokens']}",
         "",
-        "| Config | Status | Device | tokens/s (mean ± stdev) | TTFT s (mean) | "
-        "latency ms (p50 / p95) | peak VRAM (MB) |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
+        "| Config | Status | Model | Device | decode tokens/s per request | total tokens/s | "
+        "TTFT s (mean) | latency ms (p50 / p95) | peak VRAM (MB) |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for config, r in report["configs"].items():
         if r.get("status") != "measured":
             lines.append(
-                f"| `{config}` | not_measured_on_this_host | — | — | — | — | — |"
+                f"| `{config}` | not_measured_on_this_host | — | — | — | — | — | — | — |"
             )
             continue
         tps = r["tokens_per_s"]
         ttft = r["ttft_s"]
         lat = r["latency_ms"]
-        tps_s = (
-            f"{tps['mean']} ± {tps['stdev']}" if tps.get("stdev") is not None else f"{tps['mean']}"
-        )
+
+        def spread(m: dict) -> str:
+            if m.get("mean") is None:
+                return "—"
+            return f"{m['mean']} ± {m['stdev']}" if m.get("stdev") is not None else f"{m['mean']}"
+
         vram = r.get("peak_vram_mb")
         lines.append(
-            f"| `{config}` | measured | {r['device']} | {tps_s} | "
-            f"{ttft.get('mean')} | {lat.get('p50')} / {lat.get('p95')} | "
+            f"| `{config}` | measured | {r['model']} | {r['device']} | {spread(tps)} | "
+            f"{spread(r['throughput_tokens_per_s'])} | {spread(ttft)} | {lat.get('p50')} / {lat.get('p95')} | "
             f"{vram if vram is not None else 'not_measured'} |"
         )
     lines.append("")

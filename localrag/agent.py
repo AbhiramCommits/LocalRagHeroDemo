@@ -140,6 +140,7 @@ class AgentResult:
     grounding: dict = field(default_factory=dict)
     n_context_chunks: int = 0
     mode: str = "agentic"
+    error: str = ""  # set when the backend failed; the answer is then not a refusal
 
     @property
     def cited_doc_ids(self) -> list[str]:
@@ -167,6 +168,7 @@ class AgentResult:
             "grounding": self.grounding,
             "n_context_chunks": self.n_context_chunks,
             "mode": self.mode,
+            "error": self.error,
         }
 
 
@@ -495,6 +497,7 @@ class Agent:
     # ------------------------------------------------------------------ #
     def run(self, question: str, show_trace: bool = False) -> AgentResult:
         t0 = time.perf_counter()
+        self._error = ""
         ctx: list[Hit] = []
         tool_calls: list[ToolCall] = []
         transcript: list[dict] = []
@@ -543,6 +546,7 @@ class Agent:
                 f"Observation: {call.observation}\n"
             )
             transcript.append({"step": step, "tool": tool, "args": args,
+                               "chosen_by": "model" if choice else "plan",
                                "n_chunks": call.n_chunks, "seconds": call.seconds})
             if not llm_active and plan_idx >= len(plan):
                 break
@@ -569,6 +573,7 @@ class Agent:
             grounding=grounding.as_dict(),
             n_context_chunks=len(_dedupe(ctx)),
             mode="agentic",
+            error=self._error,
         )
 
     # ------------------------------------------------------------------ #
@@ -593,8 +598,9 @@ class Agent:
             gen = self.backend.generate(prompt, max_tokens=self.settings.max_new_tokens, stream=True)  # type: ignore[attr-defined]
             gen_stats.append(gen.stats.as_dict())
             answer = gen.text.strip()
-        except Exception as exc:  # pragma: no cover
-            return f"backend error: {exc}", [], True
+        except Exception as exc:
+            self._error = f"{type(exc).__name__}: {exc}"
+            return f"backend error: {exc}", [], False
 
         if REFUSAL in answer.upper() or not answer:
             return REFUSAL, [], True
@@ -632,14 +638,18 @@ class NaiveRAG:
         hits = self.retriever.search(question, k=self.settings.top_k, config="hybrid_rrf_recency")
         chunks = _ordered([h.chunk for h in hits])
         gen_stats: list[dict] = []
+        error = ""
         prompt = synth_prompt(question, chunks)
         try:
             gen = self.backend.generate(prompt, max_tokens=self.settings.max_new_tokens, stream=True)  # type: ignore[attr-defined]
             gen_stats.append(gen.stats.as_dict())
             answer = gen.text.strip()
-        except Exception as exc:  # pragma: no cover
+        except Exception as exc:
+            error = f"{type(exc).__name__}: {exc}"
             answer = f"backend error: {exc}"
-        if REFUSAL in answer.upper() or not answer:
+        if error:
+            citations, refused = [], False
+        elif REFUSAL in answer.upper() or not answer:
             answer, citations, refused = REFUSAL, [], True
         else:
             citations = _derive_citations(answer, chunks)
@@ -659,6 +669,7 @@ class NaiveRAG:
             grounding={},
             n_context_chunks=len(chunks),
             mode="naive",
+            error=error,
         )
 
 
