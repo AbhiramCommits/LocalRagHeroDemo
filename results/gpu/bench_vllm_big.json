@@ -1,0 +1,120 @@
+{
+  "generated_utc": "2026-12-24T02:52:51+00:00",
+  "workload": {
+    "n_prompts": 12,
+    "repetitions": 3,
+    "warmup_discarded": 1,
+    "max_new_tokens": 128
+  },
+  "host": {
+    "os": "Linux 6.8.0-149-generic",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "wsl": false,
+    "nvidia_smi": "/usr/bin/nvidia-smi",
+    "torch": {
+      "available": true,
+      "version": "2.8.0+cu128",
+      "cuda_available": true,
+      "cuda_version": "12.8",
+      "device_count": 1,
+      "mps_available": false
+    }
+  },
+  "index": {
+    "chunk_count": null,
+    "build_seconds": null,
+    "embedding_model": null,
+    "embedding_backend": null,
+    "device": null,
+    "ann_backend": null
+  },
+  "configs": {
+    "endpoint_vllm_or_nim": {
+      "status": "measured",
+      "device": "remote",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "batch": 1,
+      "concurrency": 1,
+      "n_prompts": 12,
+      "n_calls": 36,
+      "errors": 0,
+      "tokens_per_s": {
+        "mean": 42.911,
+        "stdev": 0.2582
+      },
+      "throughput_tokens_per_s": {
+        "mean": 42.708,
+        "stdev": 0.2644
+      },
+      "ttft_s": {
+        "mean": 0.0371,
+        "stdev": 0.0009
+      },
+      "latency_ms": {
+        "mean": 2997.234,
+        "p50": 2992.823,
+        "p95": 3064.353
+      },
+      "peak_vram_mb": 20510.7,
+      "gpu": {
+        "available": true,
+        "status": "measured",
+        "device_name": "NVIDIA RTX A5000",
+        "driver_version": "595.112.07",
+        "cuda_version": "13.2",
+        "samples": 1064,
+        "peak_memory_used_mb": 20510.7,
+        "memory_total_mb": 24564.0,
+        "peak_utilization_pct": 97.0,
+        "mean_utilization_pct": 94.2,
+        "mean_power_w": 229.0,
+        "peak_power_w": 230.2,
+        "reason": null
+      }
+    },
+    "endpoint_concurrency4": {
+      "status": "measured",
+      "device": "remote",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "batch": 1,
+      "concurrency": 4,
+      "n_prompts": 12,
+      "n_calls": 36,
+      "errors": 0,
+      "tokens_per_s": {
+        "mean": 41.736,
+        "stdev": 0.5262
+      },
+      "throughput_tokens_per_s": {
+        "mean": 165.097,
+        "stdev": 1.9386
+      },
+      "ttft_s": {
+        "mean": 0.0528,
+        "stdev": 0.0012
+      },
+      "latency_ms": {
+        "mean": 3096.387,
+        "p50": 3082.154,
+        "p95": 3175.276
+      },
+      "peak_vram_mb": 20510.7,
+      "gpu": {
+        "available": true,
+        "status": "measured",
+        "device_name": "NVIDIA RTX A5000",
+        "driver_version": "595.112.07",
+        "cuda_version": "13.2",
+        "samples": 278,
+        "peak_memory_used_mb": 20510.7,
+        "memory_total_mb": 24564.0,
+        "peak_utilization_pct": 97.0,
+        "mean_utilization_pct": 94.7,
+        "mean_power_w": 228.7,
+        "peak_power_w": 229.7,
+        "reason": null
+      }
+    }
+  }
+}

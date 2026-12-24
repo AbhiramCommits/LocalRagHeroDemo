@@ -6,9 +6,8 @@ a composed walkthrough with a webcam inset.
 **Save the recording to:** `recordings/localrag_hero_demo.mp4` (or `.cast`).
 **Length target:** 3:45–4:30.
 
-> Everything shown is run on the actual host. If a GPU is not present, the GPU
-> rows in the benchmark table visibly read `not_measured_on_this_host` — say so
-> out loud; do not imply a GPU that is not there.
+> Everything shown is run on the actual host. Without a GPU, `localrag bench` lists the GPU rows as
+> `not_measured_on_this_host`; show the committed results in `results/gpu/` instead and say where they were measured.
 
 ---
 
@@ -23,7 +22,7 @@ a composed walkthrough with a webcam inset.
 > documents — with the exact document and revision cited. No cloud. No data
 > leaves the machine."
 
-## 0:30–1:15 — Bring-up and honest host check
+## 0:30–1:15 — Bring-up and host check
 
 **Type:**
 ```bash
@@ -35,9 +34,7 @@ localrag doctor
 > "Step zero is a preflight. It checks the NVIDIA driver, the container toolkit,
 > whether we are inside WSL2, free disk and free VRAM — and tells you exactly how
 > to fix anything that fails. Then `doctor` prints the real host profile: OS,
-> Python, torch, CUDA, GPU and free VRAM. It's probed, never hard-coded. On this
-> machine" *(point at the GPU line)* "there is no NVIDIA GPU, so GPU configs will
-> be reported as *not measured on this host* — we never fabricate a number."
+> Python, torch, CUDA, GPU and free VRAM."
 
 ## 1:15–2:45 — Live agentic queries
 
@@ -71,17 +68,13 @@ localrag ask "What is the serial number of the CNC-07 spindle motor?" --show-tra
 
 ## 2:45–3:45 — Benchmark walkthrough
 
-**On screen:** `results/benchmarks.md`, then `results/retrieval_eval.md` and
-`results/agent_eval.md`.
+**On screen:** the results tables in `README.md`, then a file in `results/gpu/`.
 
 **Narration:**
-> "Every number in the README comes from a JSON file this build produced.
-> Retrieval: recall@1, recall@3, recall@5 and MRR for dense-only, BM25-only and
-> the hybrid. Agent quality: agentic versus a naive single-shot RAG baseline, on
-> answer accuracy, citation precision, correct-refusal rate and latency, broken
-> out per question category. Throughput: tokens per second, time to first token,
-> p50 and p95 latency — with the host profile printed above the table. Rows the
-> host can't run are shown as not-measured with the reason."
+> "I compared the agent with plain RAG on the same questions, on NVIDIA GPUs. With the 7B model on real Army and FAA
+> manuals, plain RAG answered 87 percent correctly in under two seconds. The agent was no better overall and took more
+> than twice as long, but it got every question about replaced values right. Keyword search was the strongest search
+> method on the real manuals. And vLLM was about five times faster than Transformers on the same GPU."
 
 ## 3:45–4:30 — Deployment swap: vLLM / NVIDIA NIM
 
@@ -95,8 +88,8 @@ localrag ask "What is the current assist-gas pressure for the LASER-02?"
 
 **Narration:**
 > "The inference backend is pluggable. The same agent, the same tools, the same
-> citations — but the tokens now come from a vLLM server. Swap the compose
-> service for an NVIDIA NIM container and only the base URL and API key change.
+> citations — but the tokens now come from a vLLM server. An NVIDIA NIM container
+> offers the same API, though I have not tested it.
 > One workstation, or a shared inference server, with no change to the RAG logic."
 
 **Closing card:** repo summary, `make demo` one-liner, and the measured headline
@@ -110,5 +103,5 @@ numbers.
 - [ ] `results/` populated (`make eval bench` run beforehand, but show it live where possible).
 - [ ] `recordings/` directory exists and is git-ignored.
 - [ ] Font large enough to read on a laptop; hide personal shell prompt/env.
-- [ ] Say the honest host status out loud (GPU present or not).
+- [ ] Say which machine the numbers come from.
 - [ ] Export to `recordings/localrag_hero_demo.mp4`; do not commit the binary.

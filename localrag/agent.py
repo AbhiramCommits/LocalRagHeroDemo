@@ -36,9 +36,10 @@ from .retrieve import Hit, HybridRetriever, load_retriever
 ASSET_RE = re.compile(r"\b([A-Z]{2,5}-\d{2})\b")
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
 _UNIT_RE = re.compile(
-    r"(\d+(?:[.,]\d+)?)\s*(?:\|\s*)?"
+    r"(\d{1,3}(?:[ ,]\d{3})+|\d+(?:[.,]\d+)?)\s*(?:\|\s*)?"
     r"(N·m|N\.m|n·m|kN|N\b|PSI|psi|mm|µm|um|°C|RPM|rpm|%|h\b|hr|hours?|days?|CFH|Hz|m/s|ms|µS/cm|L|kg|ton|A|V|W)"
 )
+MAX_K = 20  # most chunks one search may add to the prompt
 REFUSAL = "INSUFFICIENT_EVIDENCE"
 
 TOOL_DESCRIPTIONS = {
@@ -140,6 +141,7 @@ class AgentResult:
     grounding: dict = field(default_factory=dict)
     n_context_chunks: int = 0
     mode: str = "agentic"
+    error: str = ""  # set when the backend failed; the answer is then not a refusal
 
     @property
     def cited_doc_ids(self) -> list[str]:
@@ -167,6 +169,7 @@ class AgentResult:
             "grounding": self.grounding,
             "n_context_chunks": self.n_context_chunks,
             "mode": self.mode,
+            "error": self.error,
         }
 
 
@@ -234,10 +237,15 @@ class ShopFloorTools:
                 [],
             )
         _, line, chunk = best
-        m = _UNIT_RE.search(line)
-        value, unit = (m.group(1), m.group(2)) if m else ("", "")
-        obs = f"{asset} {line}\nvalue={value} unit={unit}\ncitation={chunk.citation()}"
-        return obs, [Hit(chunk=chunk, score=0.0)], [chunk.citation()]
+        values = "; ".join(f"{m.group(1)} {m.group(2)}" for m in _UNIT_RE.finditer(line))
+        obs = f"{asset} {line}\nvalues in this line: {values}\ncitation={chunk.citation()}"
+        chunks = [chunk]
+        for newer in self.retriever.chunks:
+            same_section = newer.supersedes_section in (None, "", chunk.section)
+            if newer.supersedes == chunk.doc_id and same_section and _UNIT_RE.search(newer.text):
+                obs += f"\nThis section was replaced by {newer.citation()}:\n{newer.text}"
+                chunks.append(newer)
+        return obs, [Hit(chunk=c, score=0.0) for c in chunks], [c.citation() for c in chunks]
 
     # -- 4. check_superseded -------------------------------------------- #
     def check_superseded(self, doc_id: str) -> tuple[str, list[Hit], list[str]]:
@@ -470,24 +478,30 @@ class Agent:
         return steps[: self.settings.max_tool_calls]
 
     # ------------------------------------------------------------------ #
-    def _execute(self, tool: str, args: dict) -> tuple[ToolCall, list[Hit], list[str]]:
-        t0 = time.perf_counter()
+    def _call_tool(self, tool: str, args: dict) -> tuple[str, list[Hit], list[str]]:
         if tool == "search_docs":
-            obs, hits, cites = self.tools.search_docs(
-                args.get("query", ""),
-                int(args.get("k", self.settings.top_k)),
+            return self.tools.search_docs(
+                str(args.get("query", "")),
+                min(max(int(args.get("k", self.settings.top_k)), 1), MAX_K),
                 str(args.get("config", "hybrid_rrf_recency")),
             )
-        elif tool == "lookup_asset":
-            obs, hits, cites = self.tools.lookup_asset(str(args.get("asset_id", "")))
-        elif tool == "get_spec_value":
-            obs, hits, cites = self.tools.get_spec_value(
+        if tool == "lookup_asset":
+            return self.tools.lookup_asset(str(args.get("asset_id", "")))
+        if tool == "get_spec_value":
+            return self.tools.get_spec_value(
                 str(args.get("asset_id", "")), str(args.get("spec_name", ""))
             )
-        elif tool == "check_superseded":
-            obs, hits, cites = self.tools.check_superseded(str(args.get("doc_id", "")))
-        else:
-            obs, hits, cites = f"(unknown tool {tool})", [], []
+        if tool == "check_superseded":
+            return self.tools.check_superseded(str(args.get("doc_id", "")))
+        return f"(unknown tool {tool})", [], []
+
+    def _execute(self, tool: str, args: dict) -> tuple[ToolCall, list[Hit], list[str]]:
+        t0 = time.perf_counter()
+        try:
+            obs, hits, cites = self._call_tool(tool, args)
+        except (TypeError, ValueError) as exc:
+            # The model wrote these arguments. Tell it what was wrong instead of stopping.
+            obs, hits, cites = f"(invalid input for {tool}: {exc})", [], []
         sec = time.perf_counter() - t0
         return ToolCall(tool=tool, args=args, observation=obs, citations=cites,
                         n_chunks=len(hits), seconds=round(sec, 4)), hits, cites
@@ -495,6 +509,7 @@ class Agent:
     # ------------------------------------------------------------------ #
     def run(self, question: str, show_trace: bool = False) -> AgentResult:
         t0 = time.perf_counter()
+        self._error = ""
         ctx: list[Hit] = []
         tool_calls: list[ToolCall] = []
         transcript: list[dict] = []
@@ -543,6 +558,7 @@ class Agent:
                 f"Observation: {call.observation}\n"
             )
             transcript.append({"step": step, "tool": tool, "args": args,
+                               "chosen_by": "model" if choice else "plan",
                                "n_chunks": call.n_chunks, "seconds": call.seconds})
             if not llm_active and plan_idx >= len(plan):
                 break
@@ -569,6 +585,7 @@ class Agent:
             grounding=grounding.as_dict(),
             n_context_chunks=len(_dedupe(ctx)),
             mode="agentic",
+            error=self._error,
         )
 
     # ------------------------------------------------------------------ #
@@ -593,8 +610,9 @@ class Agent:
             gen = self.backend.generate(prompt, max_tokens=self.settings.max_new_tokens, stream=True)  # type: ignore[attr-defined]
             gen_stats.append(gen.stats.as_dict())
             answer = gen.text.strip()
-        except Exception as exc:  # pragma: no cover
-            return f"backend error: {exc}", [], True
+        except Exception as exc:
+            self._error = f"{type(exc).__name__}: {exc}"
+            return f"backend error: {exc}", [], False
 
         if REFUSAL in answer.upper() or not answer:
             return REFUSAL, [], True
@@ -632,14 +650,18 @@ class NaiveRAG:
         hits = self.retriever.search(question, k=self.settings.top_k, config="hybrid_rrf_recency")
         chunks = _ordered([h.chunk for h in hits])
         gen_stats: list[dict] = []
+        error = ""
         prompt = synth_prompt(question, chunks)
         try:
             gen = self.backend.generate(prompt, max_tokens=self.settings.max_new_tokens, stream=True)  # type: ignore[attr-defined]
             gen_stats.append(gen.stats.as_dict())
             answer = gen.text.strip()
-        except Exception as exc:  # pragma: no cover
+        except Exception as exc:
+            error = f"{type(exc).__name__}: {exc}"
             answer = f"backend error: {exc}"
-        if REFUSAL in answer.upper() or not answer:
+        if error:
+            citations, refused = [], False
+        elif REFUSAL in answer.upper() or not answer:
             answer, citations, refused = REFUSAL, [], True
         else:
             citations = _derive_citations(answer, chunks)
@@ -659,6 +681,7 @@ class NaiveRAG:
             grounding={},
             n_context_chunks=len(chunks),
             mode="naive",
+            error=error,
         )
 
 

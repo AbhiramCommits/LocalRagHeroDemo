@@ -44,6 +44,13 @@ class Generation:
     stats: GenStats = field(default_factory=GenStats)
 
 
+def _decode_rate(tokens: int, total: float, ttft: float | None) -> float | None:
+    """Tokens per second after the first token, or over the whole call if not streamed."""
+    if ttft is not None:
+        tokens, total = tokens - 1, total - ttft
+    return round(tokens / total, 3) if tokens > 0 and total > 0 else None
+
+
 # --------------------------------------------------------------------------- #
 # Extractive backend (offline, deterministic)                                 #
 # --------------------------------------------------------------------------- #
@@ -188,7 +195,7 @@ class ExtractiveBackend:
         stats = GenStats(
             prompt_tokens=len(re.findall(r"\S+", prompt)),
             completion_tokens=n_completion,
-            ttft_s=round(elapsed * 0.5, 6),
+            ttft_s=None,  # nothing is streamed
             total_s=round(elapsed, 6),
             tokens_per_s=round(n_completion / elapsed, 3) if elapsed > 0 else None,
             device="cpu",
@@ -208,7 +215,7 @@ class TransformersBackend:
     def __init__(
         self,
         model_id: str | None = None,
-        device: str = "auto",
+        device: str | None = None,
         device_map: str | None = None,
         max_new_tokens: int = 320,
         settings: Settings | None = None,
@@ -222,7 +229,7 @@ class TransformersBackend:
         self.load_error: str | None = None
         self._model = None
         self._tokenizer = None
-        self._init_model(device)
+        self._init_model(device or self.settings.device)
 
     def _init_model(self, device: str) -> None:
         try:
@@ -310,17 +317,51 @@ class TransformersBackend:
             )
         total = time.perf_counter() - t0
         completion_tokens = len(self._tokenizer(output_text)["input_ids"])
-        gen_time = (total - ttft) if ttft is not None else total
         stats = GenStats(
             prompt_tokens=prompt_tokens,
             completion_tokens=completion_tokens,
             ttft_s=round(ttft, 6) if ttft is not None else None,
             total_s=round(total, 6),
-            tokens_per_s=round(completion_tokens / gen_time, 3) if gen_time > 0 else None,
+            tokens_per_s=_decode_rate(completion_tokens, total, ttft),
             device=self.device,
             model=self.model_id,
         )
         return Generation(text=output_text.strip(), stats=stats)
+
+    def generate_batch(self, prompts: list[str], max_tokens: int | None = None) -> list[Generation]:
+        """Generate for several prompts in one padded forward batch."""
+        import torch
+
+        if not self.available:
+            raise RuntimeError(f"transformers backend unavailable: {self.load_error}")
+        self._tokenizer.padding_side = "left"
+        inputs = self._tokenizer(
+            [self._chat(p) for p in prompts], return_tensors="pt", padding=True
+        ).to(self.device)
+        gen_kwargs: dict = {
+            "max_new_tokens": max_tokens or self.max_new_tokens,
+            "do_sample": self.settings.temperature > 0,
+            "pad_token_id": self._tokenizer.pad_token_id,
+        }
+        if self.settings.temperature > 0:
+            gen_kwargs["temperature"] = max(0.01, self.settings.temperature)
+        t0 = time.perf_counter()
+        with torch.no_grad():
+            out = self._model.generate(**inputs, **gen_kwargs)
+        new_tokens = out[:, inputs["input_ids"].shape[1] :].cpu()
+        total = time.perf_counter() - t0
+        generations = []
+        for i, row in enumerate(new_tokens):
+            text = self._tokenizer.decode(row, skip_special_tokens=True)
+            stats = GenStats(
+                prompt_tokens=int(inputs["attention_mask"][i].sum()),
+                completion_tokens=len(self._tokenizer(text)["input_ids"]),
+                total_s=round(total, 6),
+                device=self.device,
+                model=self.model_id,
+            )
+            generations.append(Generation(text=text.strip(), stats=stats))
+        return generations
 
 
 # --------------------------------------------------------------------------- #
@@ -368,6 +409,9 @@ class OpenAICompatBackend:
             "temperature": self.settings.temperature,
             "stream": bool(stream),
         }
+        if stream:
+            # Without this the server sends no token counts with a stream.
+            payload["stream_options"] = {"include_usage": True}
         t0 = time.perf_counter()
         ttft: float | None = None
         text_parts: list[str] = []
@@ -375,6 +419,7 @@ class OpenAICompatBackend:
         if stream:
             with requests.post(self._url(), json=payload, headers=headers, stream=True, timeout=300) as resp:
                 resp.raise_for_status()
+                resp.encoding = "utf-8"  # servers may leave the charset out
                 for raw in resp.iter_lines(decode_unicode=True):
                     if not raw or not raw.startswith("data:"):
                         continue
@@ -400,14 +445,15 @@ class OpenAICompatBackend:
             text = obj["choices"][0]["message"]["content"]
             usage = obj.get("usage", {})
         total = time.perf_counter() - t0
-        completion_tokens = usage.get("completion_tokens") or len(text.split())
-        gen_time = (total - ttft) if ttft is not None else total
+        completion_tokens = usage.get("completion_tokens")
+        if completion_tokens is None:
+            raise RuntimeError("the endpoint returned no token usage")
         stats = GenStats(
             prompt_tokens=usage.get("prompt_tokens", 0),
             completion_tokens=completion_tokens,
             ttft_s=round(ttft, 6) if ttft is not None else None,
             total_s=round(total, 6),
-            tokens_per_s=round(completion_tokens / gen_time, 3) if gen_time > 0 else None,
+            tokens_per_s=_decode_rate(completion_tokens, total, ttft),
             device="remote",
             model=self.model_id,
         )

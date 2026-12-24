@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 
 def test_agent_respects_max_tool_calls(agent, settings):
     result = agent.run("What is the current torque spec for the CNC-07 spindle clamp bolts?")
@@ -45,3 +47,19 @@ def test_naive_rag_uses_no_tools(retriever, settings):
     result = naive.run("What does fault code E-318 indicate on the PRS-02 press?")
     assert result.mode == "naive"
     assert result.tool_calls == []
+
+
+@pytest.mark.parametrize(
+    "args",
+    [{"query": "torque", "k": "asset_manual"}, {"query": "torque", "k": None}, {"query": "torque", "config": "best"}],
+    ids=str,
+)
+def test_invalid_tool_input_from_a_model_becomes_an_observation(agent, args):
+    call, hits, _ = agent._execute("search_docs", args)
+    assert call.observation.startswith("(invalid input for search_docs")
+    assert hits == []
+
+
+def test_a_model_cannot_ask_for_the_whole_corpus(agent):
+    _, hits, _ = agent._execute("search_docs", {"query": ["torque"], "k": 100000})
+    assert 0 < len(hits) <= 20

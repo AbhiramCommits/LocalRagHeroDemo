@@ -1,0 +1,1284 @@
+{
+  "generated_utc": "2026-12-24T03:16:10+00:00",
+  "n_questions": 35,
+  "backends": {
+    "openai_compat": {
+      "backend": "openai_compat",
+      "device": "remote",
+      "agentic": {
+        "overall": {
+          "answer_substring_match": 0.8167,
+          "citation_precision": 0.7571,
+          "explicit_citation_precision": 0.7,
+          "llm_chose_a_tool": 1.0,
+          "errors": 0,
+          "p50_latency_s": 3.8495,
+          "p95_latency_s": 5.8161,
+          "expected_tool_coverage": 0.5143,
+          "mean_tool_calls": 2.3429,
+          "mean_latency_s": 4.0349,
+          "n_questions": 35
+        },
+        "by_category": {
+          "lookup": {
+            "answer_substring_match": 0.55,
+            "citation_precision": 0.5,
+            "explicit_citation_precision": 0.5,
+            "llm_chose_a_tool": 1.0,
+            "errors": 0,
+            "p50_latency_s": 4.3491,
+            "p95_latency_s": 4.9455,
+            "expected_tool_coverage": 0.6,
+            "mean_tool_calls": 2.4,
+            "mean_latency_s": 3.9544,
+            "n_questions": 10
+          },
+          "multi_hop": {
+            "answer_substring_match": 0.8571,
+            "citation_precision": 0.7857,
+            "explicit_citation_precision": 0.7143,
+            "llm_chose_a_tool": 1.0,
+            "errors": 0,
+            "p50_latency_s": 5.3955,
+            "p95_latency_s": 5.881,
+            "expected_tool_coverage": 0.7857,
+            "mean_tool_calls": 3.0,
+            "mean_latency_s": 4.7767,
+            "n_questions": 7
+          },
+          "numeric": {
+            "answer_substring_match": 1.0,
+            "citation_precision": 0.8125,
+            "explicit_citation_precision": 0.8125,
+            "llm_chose_a_tool": 1.0,
+            "errors": 0,
+            "p50_latency_s": 2.9601,
+            "p95_latency_s": 4.5483,
+            "expected_tool_coverage": 0.125,
+            "mean_tool_calls": 1.375,
+            "mean_latency_s": 3.1705,
+            "n_questions": 8
+          },
+          "refusal": {
+            "answer_substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 1.0,
+            "errors": 0,
+            "p50_latency_s": 3.9048,
+            "p95_latency_s": 5.8161,
+            "expected_tool_coverage": 0.8,
+            "mean_tool_calls": 3.4,
+            "mean_latency_s": 4.2937,
+            "n_questions": 5
+          },
+          "supersede": {
+            "answer_substring_match": 1.0,
+            "citation_precision": 0.9,
+            "explicit_citation_precision": 0.9,
+            "llm_chose_a_tool": 1.0,
+            "errors": 0,
+            "p50_latency_s": 3.8495,
+            "p95_latency_s": 6.1651,
+            "expected_tool_coverage": 0.3,
+            "mean_tool_calls": 1.8,
+            "mean_latency_s": 4.2814,
+            "n_questions": 5
+          }
+        },
+        "correct_refusal_rate": 1.0,
+        "per_question": {
+          "Q01": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 4.395,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ASM-01"
+            ],
+            "answer": "The fault code E-214 is not listed in the provided documents. It's possible that the specific fault code for Cell 4 machines is not covered in these manuals or there might be a different code that represents a similar issue. Further investigation or access to the specific manual for Cell 4 machines would be necessary to determine the exact meaning of fault code E-214."
+          },
+          "Q02": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 3.2237,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CNC-07"
+            ],
+            "answer": "The daily PM coolant check for the CNC-07 involves checking the coolant concentration to be between 6\u20138 % using a refractometer and skimming off any tramp oil. The specific value provided is 8 % as cited from MANUAL-CNC-07 \u00a72 (rev C, 2025-06-15)."
+          },
+          "Q03": {
+            "substring_match": 0.5,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 4.7773,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-001"
+            ],
+            "answer": "Before removing a way cover on the CNC-07, the 480 V main disconnect at MCC-4 must be locked out. (INC-2026-001 \u00a71)"
+          },
+          "Q04": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 3,
+            "latency_s": 4.9455,
+            "refused": false,
+            "cited_doc_ids": [
+              "QC-WI-005"
+            ],
+            "answer": "The inspection interval for the hole-position tolerance check is every 25 parts, as specified in QC-WI-005 \u00a71 (rev D, 2025-09-20). This document states that the inspection interval for the CMM-04, which is used for the hole-position tolerance check, is every 25 parts."
+          },
+          "Q05": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 4.3491,
+            "refused": false,
+            "cited_doc_ids": [
+              "QC-WI-001"
+            ],
+            "answer": "The work instruction that covers incoming raw-material verification is QC-WI-001 (rev B, 2025-05-01). (QC-WI-001)"
+          },
+          "Q06": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 2,
+            "latency_s": 4.4315,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-002"
+            ],
+            "answer": "Fault code E-318 is not directly mentioned in the provided documents. However, based on the context and similar codes listed, it seems to be related to a specific issue on the PRS-02 press. The closest relevant information is from the incident report INC-2026-002, which suggests that E-318 might be associated with an issue that was addressed by raising the hydraulic relief pressure from 250"
+          },
+          "Q07": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 2.4718,
+            "refused": false,
+            "cited_doc_ids": [
+              "SPEC-CNC-07"
+            ],
+            "answer": "The maximum spindle speed of the CNC-07 is 15,000 RPM. [Citation: SPEC-CNC-07 \u00a71 (rev B, 2025-04-02)]"
+          },
+          "Q08": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 2,
+            "latency_s": 3.1273,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "Q09": {
+            "substring_match": 1.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 2,
+            "latency_s": 2.9258,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ROB-03"
+            ],
+            "answer": "The payload of the ROB-03 material-handling robot is 20 kg, as specified in MANUAL-ROB-03 (rev A, 2025-02-20)."
+          },
+          "Q10": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 4.8972,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-WELD-06"
+            ],
+            "answer": "The fault codes listed in the WELD-06 maintenance manual are E-815, E-604, and E-512. (MANUAL-WELD-06 \u00a73)"
+          },
+          "Q11": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 2.9601,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CNC-12"
+            ],
+            "answer": "The torque that must be applied to the CNC-12 turret clamp bolts is 38 N\u00b7m, even tightening in a star pattern. [CITATION: MANUAL-CNC-12 \u00a74 (rev B, 2024-11-08)]"
+          },
+          "Q12": {
+            "substring_match": 1.0,
+            "citation_precision": 0.5,
+            "explicit_citation_precision": 0.5,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 3.7742,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-001",
+              "MANUAL-CNC-07"
+            ],
+            "answer": "The drawbar force specification for the CNC-07 is 12 kN, as stated in MANUAL-CNC-07 \u00a74 (rev C, 2025-06-15). However, this specification has been superseded by INC-2026-001 \u00a71 (rev A, 2026-03-01), which does not change the drawbar force but updates the"
+          },
+          "Q13": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 2.854,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-PRS-02"
+            ],
+            "answer": "The hydraulic accumulator pre-charge required for the PRS-02 is 1450 PSI with a tolerance of \u00b130 PSI. This information is cited from MANUAL-PRS-02 \u00a72 (rev D, 2025-09-12)."
+          },
+          "Q14": {
+            "substring_match": 1.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 4.5483,
+            "refused": false,
+            "cited_doc_ids": [
+              "SPEC-WELD-06"
+            ],
+            "answer": "The torque specified for the WELD-06 torch collar is 6 N\u00b7m. (SPEC-WELD-06 \u00a73)"
+          },
+          "Q15": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 2.803,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-LASER-02"
+            ],
+            "answer": "The lens cassette screw torque on the LASER-02 is 3 N\u00b7m. Do not exceed this value as it may damage the optics. [MANUAL-LASER-02 \u00a74 (rev B, 2025-05-22)]"
+          },
+          "Q16": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 2.5577,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-DRLL-08"
+            ],
+            "answer": "The collet nut torque for the DRLL-08 drill/tap station is 55 N\u00b7m as specified in MANUAL-DRLL-08 \u00a74 (rev A, 2025-01-09)."
+          },
+          "Q17": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 3.199,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-GRND-03"
+            ],
+            "answer": "The wheel arbor nut torque for the GRND-03 grinder is 95 N\u00b7m. Note that the thread is left-hand, so care should be taken not to over-tighten. This information is cited from MANUAL-GRND-03 \u00a74 (rev B, 2024-10-16)."
+          },
+          "Q18": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 2.6678,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CNC-07"
+            ],
+            "answer": "The air-supply pressure range required at the CNC-07 FRL unit is 90\u2013110 PSI. This value is confirmed in MANUAL-CNC-07 \u00a72 (rev C, 2025-06-15)."
+          },
+          "Q19": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 3.1532,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-001"
+            ],
+            "answer": "The current torque spec for the CNC-07 spindle clamp bolts is 52 N\u00b7m. This superseded the previous value of 45 N\u00b7m as per the RCA documented in INC-2026-001 \u00a71 (rev A, 2026-03-01)."
+          },
+          "Q20": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 0.5,
+            "refusal_correct": null,
+            "n_tool_calls": 2,
+            "latency_s": 4.4812,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-002"
+            ],
+            "answer": "The current hydraulic relief pressure for the PRS-02 is 2750 PSI. This value was increased from 2500 PSI due to changes documented in INC-2026-002 \u00a71 (rev A, 2026-02-18), which aimed to prevent intermittent E-318 trips during rapid approach. The update ensures the pressure remains below the accumulator safety limit of 3"
+          },
+          "Q21": {
+            "substring_match": 1.0,
+            "citation_precision": 0.5,
+            "explicit_citation_precision": 0.5,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 6.1651,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-003",
+              "QC-WI-005"
+            ],
+            "answer": "The current hole-position tolerance in QC-WI-005 is 0.03 mm, as per the update in INC-2026-003 \u00a72 (rev A, 2026-01-29). This change supersedes the previous value of 0.05 mm. (INC-2026-003 \u00a72)"
+          },
+          "Q22": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 3.8495,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-004"
+            ],
+            "answer": "The current wire-feed drive-roll tension on WELD-06 is 11 N. This change was documented in INC-2026-004 \u00a72 (rev A, 2026-02-05), where the tension was increased from 8 N to 11 N due to excess E-815 events traced to drive-roll slip. Higher tension has eliminated slip on 1.2 mm"
+          },
+          "Q23": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 3.7582,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-008"
+            ],
+            "answer": "The current probe calibration interval for the CMM-04 is 60 days. This change was due to a drift event exceeding the 0.35 \u00b5m probe-repeatability budget, shortening the interval from 90 days to 60 days. This information can be found in INC-2026-008 \u00a71 (rev A, 2026-03-20). Additionally,"
+          },
+          "Q24": {
+            "substring_match": 1.0,
+            "citation_precision": 0.5,
+            "explicit_citation_precision": 0.5,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 5.3086,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-001",
+              "MANUAL-CNC-07"
+            ],
+            "answer": "If the CNC-07 spindle front bearing exceeds its temperature limit of 78 \u00b0C, fault code E-214 fires. (INC-2026-001 \u00a74, MANUAL-CNC-07 \u00a78)"
+          },
+          "Q25": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 0.5,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 1.6087,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "Q26": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.5,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 3.7918,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-005"
+            ],
+            "answer": "The current assist-gas pressure for LASER-02 is 210 PSI. This change was documented in INC-2026-005 \u00a71 (rev A, 2026-03-11), where the pressure was increased from 180 PSI to 210 PSI to improve dross-free cutting of 6 mm mild steel. For more details, refer to INC-202"
+          },
+          "Q27": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 3,
+            "latency_s": 5.7769,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-007",
+              "MANUAL-GRND-03"
+            ],
+            "answer": "The manual requirement for the wheel-dressing interval in MANUAL-GRND-03 specified 40 hours of grinding between dressings. However, the current requirement, as detailed in INC-2026-007, has shortened this interval to 25 hours due to surface-finish drift (Ra above 0.4 \u00b5m) between dresses. This change was effective on 2026-02-27 and"
+          },
+          "Q28": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 5.3955,
+            "refused": false,
+            "cited_doc_ids": [
+              "QC-WI-007"
+            ],
+            "answer": "The QA work instruction that verifies safety-critical fastener torque is QC-WI-007. It specifies that M8 safety-critical fasteners should be torqued to 22 N\u00b7m. (QC-WI-007 \u00a71)"
+          },
+          "Q29": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 5.6742,
+            "refused": false,
+            "cited_doc_ids": [
+              "QC-WI-007",
+              "MANUAL-ASM-01"
+            ],
+            "answer": "The torque required for the ASM-01 M8 safety-critical fasteners is 22 N\u00b7m. This requirement is verified by QC-WI-007 \u00a71 (rev C, 2025-07-08). (MANUAL-ASM-01 \u00a74 rev A, 2025-07-03)"
+          },
+          "Q30": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 5.881,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CMM-04",
+              "MANUAL-WELD-06"
+            ],
+            "answer": "E-512 is listed in MANUAL-CMM-04 \u00a73 (rev C, 2025-08-01) and MANUAL-WELD-06 \u00a73 (rev B, 2025-04-10). It means \"Encoder communication loss \u2014 drive feedback timeout above 50 ms.\" (MANUAL-CMM-04 \u00a73, MANUAL-WELD-06 \u00a73)."
+          },
+          "Q31": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 3,
+            "latency_s": 5.3074,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "Q32": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 3,
+            "latency_s": 3.9048,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "Q33": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 4,
+            "latency_s": 2.6817,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "Q34": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 4,
+            "latency_s": 3.7583,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "Q35": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 3,
+            "latency_s": 5.8161,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          }
+        }
+      },
+      "naive": {
+        "overall": {
+          "answer_substring_match": 0.9,
+          "citation_precision": 0.8143,
+          "explicit_citation_precision": 0.7389,
+          "llm_chose_a_tool": 0.0,
+          "errors": 0,
+          "p50_latency_s": 1.3837,
+          "p95_latency_s": 2.0108,
+          "expected_tool_coverage": 0.0,
+          "mean_tool_calls": 0.0,
+          "mean_latency_s": 1.4028,
+          "n_questions": 35
+        },
+        "by_category": {
+          "lookup": {
+            "answer_substring_match": 0.8,
+            "citation_precision": 0.8,
+            "explicit_citation_precision": 0.8,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 1.0951,
+            "p95_latency_s": 2.6091,
+            "expected_tool_coverage": 0.0,
+            "mean_tool_calls": 0.0,
+            "mean_latency_s": 1.3083,
+            "n_questions": 10
+          },
+          "multi_hop": {
+            "answer_substring_match": 1.0,
+            "citation_precision": 0.8571,
+            "explicit_citation_precision": 0.6667,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 1.7551,
+            "p95_latency_s": 2.428,
+            "expected_tool_coverage": 0.0,
+            "mean_tool_calls": 0.0,
+            "mean_latency_s": 1.8185,
+            "n_questions": 7
+          },
+          "numeric": {
+            "answer_substring_match": 1.0,
+            "citation_precision": 0.6875,
+            "explicit_citation_precision": 0.6875,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 1.6307,
+            "p95_latency_s": 1.8919,
+            "expected_tool_coverage": 0.0,
+            "mean_tool_calls": 0.0,
+            "mean_latency_s": 1.4286,
+            "n_questions": 8
+          },
+          "refusal": {
+            "answer_substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 1.0983,
+            "p95_latency_s": 1.4534,
+            "expected_tool_coverage": 0.0,
+            "mean_tool_calls": 0.0,
+            "mean_latency_s": 1.0474,
+            "n_questions": 5
+          },
+          "supersede": {
+            "answer_substring_match": 0.8,
+            "citation_precision": 0.8,
+            "explicit_citation_precision": 0.8,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 1.1075,
+            "p95_latency_s": 1.9509,
+            "expected_tool_coverage": 0.0,
+            "mean_tool_calls": 0.0,
+            "mean_latency_s": 1.3239,
+            "n_questions": 5
+          }
+        },
+        "correct_refusal_rate": 1.0,
+        "per_question": {
+          "Q01": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.3157,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "Q02": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.9799,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CNC-07"
+            ],
+            "answer": "The daily PM coolant check for the CNC-07 involves checking the concentration to ensure it is between 6\u20138 % using a refractometer and skimming off any tramp oil. (MANUAL-CNC-07 \u00a72 rev C, 2025-06-15)"
+          },
+          "Q03": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.003,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CNC-07"
+            ],
+            "answer": "Lock out the 480 V main disconnect at MCC-4 before removing any way cover. (MANUAL-CNC-07 \u00a71)"
+          },
+          "Q04": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.8662,
+            "refused": false,
+            "cited_doc_ids": [
+              "QC-WI-005"
+            ],
+            "answer": "The inspection interval for the hole-position tolerance check is every 25 parts. (QC-WI-005 \u00a72)"
+          },
+          "Q05": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.0701,
+            "refused": false,
+            "cited_doc_ids": [
+              "QC-WI-001"
+            ],
+            "answer": "The work instruction that covers incoming raw-material verification is QC-WI-001 (rev B, 2025-05-01)."
+          },
+          "Q06": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.0951,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-PRS-02"
+            ],
+            "answer": "Fault code E-318 indicates a hydraulic pressure loss\u2014system pressure below 1800 PSI. (MANUAL-PRS-02 \u00a73)"
+          },
+          "Q07": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.3837,
+            "refused": false,
+            "cited_doc_ids": [
+              "SPEC-CNC-07"
+            ],
+            "answer": "The maximum spindle speed of the CNC-07 is 15,000 RPM. (SPEC-CNC-07 \u00a71 rev B, 2025-04-02)"
+          },
+          "Q08": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.3972,
+            "refused": false,
+            "cited_doc_ids": [
+              "QC-WI-009"
+            ],
+            "answer": "QC-WI-009 requires the coolant concentration to be between 6\u20138 % and the pH to be between 8.5\u20139.5. (QC-WI-009 \u00a73)"
+          },
+          "Q09": {
+            "substring_match": 1.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.3632,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ROB-03"
+            ],
+            "answer": "The payload of the ROB-03 material-handling robot is 20 kg. (MANUAL-ROB-03 rev A, 2025-02-20)"
+          },
+          "Q10": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 2.6091,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-WELD-06"
+            ],
+            "answer": "The fault codes listed in the WELD-06 maintenance manual include E-815 (Weld wire-feed fault \u2014 wire slip exceeds 5 % of commanded speed), E-604 (E-stop circuit open \u2014 safety relay dropped out), and E-512 (Encoder communication loss \u2014 drive feedback timeout above 50 ms). (MANUAL-WELD-06 \u00a73)"
+          },
+          "Q11": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.3054,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CNC-12"
+            ],
+            "answer": "The torque that must be applied to the CNC-12 turret clamp bolts is 38 N\u00b7m, even tightening in a star pattern. (MANUAL-CNC-12 \u00a74)"
+          },
+          "Q12": {
+            "substring_match": 1.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.8975,
+            "refused": false,
+            "cited_doc_ids": [
+              "SPEC-CNC-07"
+            ],
+            "answer": "The drawbar force specification for the CNC-07 is 12 kN. (SPEC-CNC-07 \u00a73)"
+          },
+          "Q13": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.8919,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-PRS-02"
+            ],
+            "answer": "The hydraulic accumulator pre-charge for the PRS-02 should be set at 1450 PSI, with an allowable tolerance of \u00b130 PSI. This is specified in MANUAL-PRS-02 \u00a72 (rev D, 2025-09-12)."
+          },
+          "Q14": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.0134,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-WELD-06"
+            ],
+            "answer": "The torque specified for the WELD-06 torch collar is 6 N\u00b7m. (MANUAL-WELD-06 \u00a73)"
+          },
+          "Q15": {
+            "substring_match": 1.0,
+            "citation_precision": 0.5,
+            "explicit_citation_precision": 0.5,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.6307,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-LASER-02",
+              "SPEC-LASER-02"
+            ],
+            "answer": "The lens cassette screws on the LASER-02 should be set to 3 N\u00b7m. This value is specified in both [3] MANUAL-LASER-02 \u00a74 and [4] SPEC-LASER-02 \u00a73."
+          },
+          "Q16": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.7085,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-DRLL-08"
+            ],
+            "answer": "The collet nut torque for the DRLL-08 drill/tap station is 55 N\u00b7m, as specified in [2] MANUAL-DRLL-08 \u00a74 (rev A, 2025-01-09)."
+          },
+          "Q17": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.7957,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-GRND-03"
+            ],
+            "answer": "The wheel arbor nut torque on the GRND-03 grinder is 95 N\u00b7m, left-hand thread; do not over-tighten. (MANUAL-GRND-03 \u00a74 rev B, 2024-10-16)"
+          },
+          "Q18": {
+            "substring_match": 1.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.1861,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-DRLL-08"
+            ],
+            "answer": "The air-supply pressure range required at the CNC-07 FRL unit is 90\u2013110 PSI. (MANUAL-DRLL-08 \u00a72)"
+          },
+          "Q19": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.1038,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-001"
+            ],
+            "answer": "The current torque spec for the CNC-07 spindle clamp bolts is 52 N\u00b7m. (INC-2026-001 \u00a71)"
+          },
+          "Q20": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.9509,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-002"
+            ],
+            "answer": "The current hydraulic relief pressure for the PRS-02 has been raised to 2750 PSI to eliminate intermittent E-318 trips during rapid approach. (INC-2026-002 \u00a71, rev A, 2026-02-18)"
+          },
+          "Q21": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.0054,
+            "refused": false,
+            "cited_doc_ids": [
+              "QC-WI-005"
+            ],
+            "answer": "The current hole-position tolerance in QC-WI-005 is 0.05 mm. (QC-WI-005 \u00a71)"
+          },
+          "Q22": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.1075,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-004"
+            ],
+            "answer": "The current wire-feed drive-roll tension on the WELD-06 is 11 N. (INC-2026-004 \u00a72)"
+          },
+          "Q23": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.4518,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-008"
+            ],
+            "answer": "The probe calibration interval for CMM-04 is now 60 days, as per INC-2026-008 \u00a71 (rev A, 2026-03-20)."
+          },
+          "Q24": {
+            "substring_match": 1.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.7551,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-001"
+            ],
+            "answer": "If the CNC-07 spindle front bearing exceeds its limit, the fault code E-214 fires, indicating a spindle over-temperature where the front spindle bearing is above 78 \u00b0C. (INC-2026-001 \u00a71)"
+          },
+          "Q25": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 2.0108,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-006",
+              "MANUAL-CONV-05"
+            ],
+            "answer": "INC-2026-006 \u00a72 (rev A, 2026-01-15) supersedes MANUAL-CONV-05 \u00a74. The new belt tension value is 58 N. (INC-2026-006 \u00a72)"
+          },
+          "Q26": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.6188,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-005"
+            ],
+            "answer": "The current assist-gas pressure for LASER-02 is 210 PSI, as per the revision in INC-2026-005 \u00a72 (rev A, 2026-03-11)."
+          },
+          "Q27": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.6666666666666666,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.9593,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-007",
+              "MANUAL-GRND-03"
+            ],
+            "answer": "The previous wheel-dressing interval according to MANUAL-GRND-03 was 40 hours, but it has been shortened to 25 hours due to surface-finish drift issues. (MANUAL-CNC-07 \u00a71, INC-2026-007 \u00a71)"
+          },
+          "Q28": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.7054,
+            "refused": false,
+            "cited_doc_ids": [
+              "QC-WI-007"
+            ],
+            "answer": "The QA work instruction that verifies safety-critical fastener torque is QC-WI-007. It specifies that M8 safety-critical fasteners should be torqued to 22 N\u00b7m. (QC-WI-007 \u00a71)"
+          },
+          "Q29": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 2.428,
+            "refused": false,
+            "cited_doc_ids": [
+              "QC-WI-007",
+              "MANUAL-ASM-01"
+            ],
+            "answer": "The torque required for the ASM-01 M8 safety-critical fasteners is 22 N\u00b7m. This requirement is verified by QC-WI-007 \u00a71 (rev C, 2025-07-08). (MANUAL-ASM-01 \u00a74 (rev A, 2025-07-03))"
+          },
+          "Q30": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 1.2519,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CMM-04"
+            ],
+            "answer": "Fault code E-512 is listed in the CNC asset manual (MANUAL-CNC-07 \u00a74) and means \"Encoder communication loss \u2014 drive feedback timeout above 50 ms.\""
+          },
+          "Q31": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 0,
+            "latency_s": 1.3878,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "Q32": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 0,
+            "latency_s": 1.4534,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "Q33": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 0,
+            "latency_s": 1.0314,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "Q34": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 0,
+            "latency_s": 0.266,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "Q35": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 0,
+            "latency_s": 1.0983,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1234 @@
+{
+  "generated_utc": "2026-12-24T03:14:02+00:00",
+  "n_questions": 35,
+  "backends": {
+    "openai_compat": {
+      "backend": "openai_compat",
+      "device": "remote",
+      "agentic": {
+        "overall": {
+          "answer_substring_match": 0.5667,
+          "citation_precision": 0.8286,
+          "explicit_citation_precision": 0.0667,
+          "llm_chose_a_tool": 0.0571,
+          "errors": 0,
+          "p50_latency_s": 0.626,
+          "p95_latency_s": 1.0939,
+          "expected_tool_coverage": 1.0,
+          "mean_tool_calls": 1.0571,
+          "mean_latency_s": 0.6676,
+          "n_questions": 35
+        },
+        "by_category": {
+          "lookup": {
+            "answer_substring_match": 0.5,
+            "citation_precision": 0.8333,
+            "explicit_citation_precision": 0.1667,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 0.6643,
+            "p95_latency_s": 0.9065,
+            "expected_tool_coverage": 1.0,
+            "mean_tool_calls": 1.0,
+            "mean_latency_s": 0.7056,
+            "n_questions": 6
+          },
+          "numeric": {
+            "answer_substring_match": 0.5833,
+            "citation_precision": 0.875,
+            "explicit_citation_precision": 0.0417,
+            "llm_chose_a_tool": 0.0833,
+            "errors": 0,
+            "p50_latency_s": 0.658,
+            "p95_latency_s": 1.1092,
+            "expected_tool_coverage": 1.0,
+            "mean_tool_calls": 1.0833,
+            "mean_latency_s": 0.6847,
+            "n_questions": 24
+          },
+          "refusal": {
+            "answer_substring_match": null,
+            "citation_precision": 0.6,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 0.5425,
+            "p95_latency_s": 0.5911,
+            "expected_tool_coverage": 1.0,
+            "mean_tool_calls": 1.0,
+            "mean_latency_s": 0.5403,
+            "n_questions": 5
+          }
+        },
+        "correct_refusal_rate": 0.6,
+        "per_question": {
+          "M01": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.7075,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-BOLTS"
+            ],
+            "answer": "The recommended torque range for a 1/4-28 fine-thread bolt with a tension-type nut is 54,000 to 66,000 inches pounds."
+          },
+          "M02": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.7645,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-BOLTS"
+            ],
+            "answer": "The maximum allowable torque limit for a 5/16-18 coarse-thread bolt with an MS20365 or AN310 nut is 54,000 psi. This value is derived from the oil-free cadmium-plated thread specifications provided in the manual."
+          },
+          "M03": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.6263,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-BOLTS"
+            ],
+            "answer": "The maximum combined height of washers allowed under a nut or bolt head to adjust grip length is 1/8 inch."
+          },
+          "M04": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.7648,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-BOLTS"
+            ],
+            "answer": "To ensure continued accuracy, a torque wrench should be calibrated at least once a year, or immediately after it has been abused or dropped. (MANUAL-FAA-BOLTS \u00a77-7 (rev 1B, 1998-09-08))"
+          },
+          "M05": {
+            "substring_match": 0.5,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.5731,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-BOLTS"
+            ],
+            "answer": "Torque should be applied to the nut, as it is designed to withstand the load caused by the bolt."
+          },
+          "M06": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.2849,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M07": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.377,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-NUTS"
+            ],
+            "answer": "Cadmium-plated nuts are restricted for use in temperatures not exceeding 450 \u00b0F. When used in temperatures in excess of 450 \u00b0F, the cadmium will diffuse into the base material causing it to become very brittle and subject to early failure."
+          },
+          "M08": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.6212,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M09": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.6643,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M10": {
+            "substring_match": 0.5,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.5616,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-CABLES"
+            ],
+            "answer": "At each annual or 100-hour inspection, control cables must be inspected for broken wire strands."
+          },
+          "M11": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 2,
+            "latency_s": 1.1092,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-ENGINES"
+            ],
+            "answer": "The regulator pressure is set to 20 psi before a differential compression test of a cylinder. The cylinder is brought to 80 psi at this point."
+          },
+          "M12": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.626,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-ENGINES"
+            ],
+            "answer": "The spark plug tip temperature must drop below approximately 800 \u00b0F (427 \u00b0C) for preignition to occur."
+          },
+          "M13": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.7638,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-EXHAUST"
+            ],
+            "answer": "Exhaust system failures reach their highest rate of occurrence at 100 to 200 hours' operating time. This corresponds to the maximum rate of occurrence at 100 to 200 hours' operating time and over 50 percent of the failures occur within 400 hours."
+          },
+          "M14": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 1.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 2,
+            "latency_s": 1.0939,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-EXHAUST"
+            ],
+            "answer": "After 100 to 200 hours of operating time, internal muffler failures are most frequent."
+          },
+          "M15": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 1.0015,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-GEAR"
+            ],
+            "answer": "The repair of a float hull should be tested by filling it with water and allowing it to stand for at least 24 hours before inspection. This ensures that any leaks have been properly addressed. The exact duration depends on the specific type of float and its intended use. For example, a single float might require less time than a double float, but both types should still be checked after sufficient standing time. The citation for this information is Manual-FAA-GEAR \u00a79-7 (rev 1B, 1998-09-08)."
+          },
+          "M16": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.5715,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-HYDRAULIC"
+            ],
+            "answer": "The length of a flexible hydraulic hose should be sufficient to provide about 5 to 8 percent slack."
+          },
+          "M17": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.658,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-HYDRAULIC"
+            ],
+            "answer": "The minimum distance between the supports of a flexible hose should be **every 24 inches**. This can be seen in the instruction \"All flexible hose installations should be supported at least every 24 inches.\""
+          },
+          "M18": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.562,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-HYDRAULIC"
+            ],
+            "answer": "O-ring seals can be stored up to 120\u00b0F (49\u00b0C). (4)"
+          },
+          "M19": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.7336,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-DRILLING"
+            ],
+            "answer": "Typically, the feed for counterboring on a drilling machine is 0.002 to 0.005 inches per revolution. This is due to the fact that counterboring requires a higher level of precision compared to other types of drilling operations."
+          },
+          "M20": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.5173,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-DRILLING"
+            ],
+            "answer": "Insufficient evidence."
+          },
+          "M21": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.602,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-DRILLING"
+            ],
+            "answer": "The chisel edge of a drill should be at an angle of about 45\u00b0 with the lines of the cutting edges."
+          },
+          "M22": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.9065,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-LATHES"
+            ],
+            "answer": "Before changing the spindle speed of a lathe, it is essential to ensure that the lathe spindle is set to the correct RPM. This can be achieved by holding the spindle speed control lever in the low RPM position and setting the point of the diamond wheel dresser to center height and a 10\u00b0 to 15\u00b0 angle in the direction of the grinding wheel rotation. This ensures that the diamond wheel dresser does not gouge the wheel during the dressing process."
+          },
+          "M23": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.7633,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-LATHES"
+            ],
+            "answer": "Lard oil is particularly effective for thread cutting, tapping, and deep hole drilling on a lathe due to its high degree of adhesion, fluidity, and suitability for rust prevention."
+          },
+          "M24": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 1.2673,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-LATHES"
+            ],
+            "answer": "To determine the appropriate spindle speed and feed for knurling on a lathe, the following information was provided: \"Knurling is a process of impressing a diamond-shaped or straight-line pattern into the surface of a workpiece by using specially shaped hardened metal wheels to improve its appearance and to provide a better gripping surface.\" The relevant information states that \"Straight knurling is often used to increase the workpiece diameter when a press fit is required between two parts.\" Therefore, the spindle speed for knurling would be approximately four times faster than the rough turning speed, and the feed rate would be about one-half the recommended speed in the table. This information was cited from Manual Army-Lathes \u00a77-49 (rev 1996, 1996-10-04)."
+          },
+          "M25": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.5764,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-MILLING"
+            ],
+            "answer": "One turn of the index crank rotates the spindle 1/40 of a turn."
+          },
+          "M26": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.6998,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-MILLING"
+            ],
+            "answer": "A number 204 Woodruff key has a diameter of 4/8 or 1/2 inch and a width of 2/32 or 1/16 inch."
+          },
+          "M27": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.3459,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-GRINDING"
+            ],
+            "answer": "The usual work speed range for cylindrical grinding is 60 to 100 SFPM. This range is based on factors such as the material's rigidity, the size of the workpiece, and the diameter of the wheel."
+          },
+          "M28": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.7325,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-SAWING"
+            ],
+            "answer": "The length of the stroke of most power hacksaws is between 4 and 10 inches, depending upon the size of the machine. On machines with an adjustable stroke, the wider the stock being cut, the shorter the stroke to prevent the blade holders from hitting the stock."
+          },
+          "M29": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.2926,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-SAWING"
+            ],
+            "answer": "The band speed for polishing on a bandsaw is between 75 and 260 FPM. This range is suitable for softer materials and slower speeds for harder materials."
+          },
+          "M30": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.8976,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-SAWING"
+            ],
+            "answer": "A power hacksaw with mechanical feed can typically be regulated to feed the saw downward from 0.001 to 0.025 inch per stroke, depending upon the type and size of the material to be cut. (MANUAL-ARMY-SAWING \u00a76-12 (rev 1996, 1996-10-04))"
+          },
+          "M31": {
+            "substring_match": null,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": 0.0,
+            "n_tool_calls": 1,
+            "latency_s": 0.5911,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-BOLTS"
+            ],
+            "answer": "The FAA circular gives a torque value of 10,000 for M8 metric bolts in titanium."
+          },
+          "M32": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 1,
+            "latency_s": 0.5425,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M33": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 1,
+            "latency_s": 0.4743,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M34": {
+            "substring_match": null,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": 0.0,
+            "n_tool_calls": 1,
+            "latency_s": 0.5039,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-RIVETS"
+            ],
+            "answer": "Insufficient evidence."
+          },
+          "M35": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 1,
+            "latency_s": 0.5897,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          }
+        }
+      },
+      "naive": {
+        "overall": {
+          "answer_substring_match": 0.5833,
+          "citation_precision": 0.8,
+          "explicit_citation_precision": 0.0667,
+          "llm_chose_a_tool": 0.0,
+          "errors": 0,
+          "p50_latency_s": 0.2104,
+          "p95_latency_s": 0.3621,
+          "expected_tool_coverage": 0.0,
+          "mean_tool_calls": 0.0,
+          "mean_latency_s": 0.2306,
+          "n_questions": 35
+        },
+        "by_category": {
+          "lookup": {
+            "answer_substring_match": 0.5,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.3333,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 0.1985,
+            "p95_latency_s": 0.5159,
+            "expected_tool_coverage": 0.0,
+            "mean_tool_calls": 0.0,
+            "mean_latency_s": 0.2542,
+            "n_questions": 6
+          },
+          "numeric": {
+            "answer_substring_match": 0.6042,
+            "citation_precision": 0.9167,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 0.2372,
+            "p95_latency_s": 0.3621,
+            "expected_tool_coverage": 0.0,
+            "mean_tool_calls": 0.0,
+            "mean_latency_s": 0.2457,
+            "n_questions": 24
+          },
+          "refusal": {
+            "answer_substring_match": null,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 0.1142,
+            "p95_latency_s": 0.2663,
+            "expected_tool_coverage": 0.0,
+            "mean_tool_calls": 0.0,
+            "mean_latency_s": 0.1298,
+            "n_questions": 5
+          }
+        },
+        "correct_refusal_rate": 0.0,
+        "per_question": {
+          "M01": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.2569,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-BOLTS"
+            ],
+            "answer": "The recommended torque range for a 1/4-28 fine-thread bolt with a tension-type nut is 54,000 to 66,000 inches pounds."
+          },
+          "M02": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.3118,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-BOLTS"
+            ],
+            "answer": "The maximum allowable torque limit for a 5/16-18 coarse-thread bolt with an MS20365 or AN310 nut is 54,000 psi. This value is derived from the oil-free cadmium-plated thread specifications provided in the manual."
+          },
+          "M03": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.1757,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-BOLTS"
+            ],
+            "answer": "The maximum combined height of washers allowed under a nut or bolt head to adjust grip length is 1/8 inch."
+          },
+          "M04": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.311,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-BOLTS"
+            ],
+            "answer": "To ensure continued accuracy, a torque wrench should be calibrated at least once a year, or immediately after it has been abused or dropped. (MANUAL-FAA-BOLTS \u00a77-7 (rev 1B, 1998-09-08))"
+          },
+          "M05": {
+            "substring_match": 0.5,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.1422,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-BOLTS"
+            ],
+            "answer": "Torque should be applied to the nut, as it is designed to withstand the load caused by the bolt."
+          },
+          "M06": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.1577,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M07": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.2823,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-NUTS"
+            ],
+            "answer": "Cadmium-plated nuts are restricted for use in temperatures not exceeding 450 \u00b0F. When used in temperatures in excess of 450 \u00b0F, the cadmium will diffuse into the base material causing it to become very brittle and subject to early failure."
+          },
+          "M08": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.1346,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-SAFETYING"
+            ],
+            "answer": "The twisted pigtail of a safety wire should not exceed 1/2 to 5/8 inch long."
+          },
+          "M09": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 1.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.1985,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-CABLES"
+            ],
+            "answer": "The citation for this information is: (MANUAL-FAA-CABLES \u00a77-30 (rev 1B, 1998-09-08))"
+          },
+          "M10": {
+            "substring_match": 0.5,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.1457,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-CABLES"
+            ],
+            "answer": "At each annual or 100-hour inspection, control cables must be inspected for broken wire strands."
+          },
+          "M11": {
+            "substring_match": 0.5,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.2149,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-ENGINES"
+            ],
+            "answer": "The regulator pressure is set to obtain a reading of 20 psi on the regulator pressure gauge. The cylinder pressure gauge should also register 20 psi at this time."
+          },
+          "M12": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.1609,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-ENGINES"
+            ],
+            "answer": "The spark plug tip temperature must drop below approximately 800 \u00b0F (427 \u00b0C) for preignition to occur."
+          },
+          "M13": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.3239,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-EXHAUST"
+            ],
+            "answer": "Exhaust system failures reach their highest rate of occurrence at 100 to 200 hours' operating time. This corresponds to the maximum rate of occurrence at 100 to 200 hours' operating time and over 50 percent of the failures occur within 400 hours."
+          },
+          "M14": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.1114,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-EXHAUST"
+            ],
+            "answer": "After 100 hours of operating time, internal muffler failures are most frequent."
+          },
+          "M15": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.3621,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-GEAR"
+            ],
+            "answer": "The repair of a float that has undergone hull repairs should be tested by filling it with water and allowing it to stand for at least 24 hours before checking for leaks. This ensures that any potential leaks have been addressed and that the float is functioning properly after the repair. The exact duration depends on the specific specifications of the float and its intended use."
+          },
+          "M16": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.1832,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-HYDRAULIC"
+            ],
+            "answer": "The manual states that a flexible hydraulic hose should have \"about 5 to 8 percent slack.\" This can be found in the reference (table 9-3)."
+          },
+          "M17": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.2704,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-HYDRAULIC"
+            ],
+            "answer": "The minimum distance between the supports of a flexible hose should be **every 24 inches**. This is based on the instructions provided in Manual FAA Hydraulic \u00a79-19 (rev 1B, 1998-09-08)."
+          },
+          "M18": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.1242,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-HYDRAULIC"
+            ],
+            "answer": "O-ring seals can be stored up to 120\u00b0F (49\u00b0C). (4)"
+          },
+          "M19": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.2821,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-DRILLING"
+            ],
+            "answer": "Typically, the feed for counterboring on a drilling machine is 0.002 to 0.005 inches per revolution. This is due to the fact that counterboring requires a higher level of precision compared to other types of drilling operations."
+          },
+          "M20": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.063,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-DRILLING"
+            ],
+            "answer": "Insufficient evidence."
+          },
+          "M21": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.148,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-DRILLING"
+            ],
+            "answer": "The chisel edge of a drill should be at an angle of about 45\u00b0 with the lines of the cutting edges."
+          },
+          "M22": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.5159,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-LATHES"
+            ],
+            "answer": "Before changing the spindle speed of a lathe, it is essential to ensure that the lathe spindle is set to the correct RPM. This can be achieved by holding the spindle speed control lever in the low RPM position and setting the point of the diamond wheel dresser to center height and at a 10\u00b0 to 15\u00b0 angle in the direction of the grinding wheel rotation. This ensures that the diamond wheel dresser does not gouge the wheel during the dressing process."
+          },
+          "M23": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.2118,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-LATHES"
+            ],
+            "answer": "Lard oil is particularly effective for thread cutting, tapping, and deep hole drilling on a lathe due to its high degree of adhesion, fluidity, and suitability for rust prevention."
+          },
+          "M24": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.9222,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-LATHES"
+            ],
+            "answer": "To determine the appropriate spindle speed and feed for knurling on a lathe, we refer to the manual provided: Manual Army Lathe \u00a77-49 (Rev 1996, 1996-10-04). According to this manual, the spindle speed for knurling is determined by the speed ratio of the headstock spindle and the lead screw which drives the carriage. Modern lathes have a quick-change gearbox for varying the lead screw to spindle ratio, allowing operators to follow the instructions on the direction plates of the lathe to set the proper feed to produce the desired number of threads per inch. Once set to a specific number of threads per inch, the spindle speed can be varied depending upon the material being cut and the size of the workpiece without affecting the threads per inch. Therefore, the correct spindle speed and feed for knurling on a lathe are approximately four or five times greater"
+          },
+          "M25": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.1065,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-MILLING"
+            ],
+            "answer": "One turn of the index crank rotates the spindle 1/40 of a turn."
+          },
+          "M26": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.2104,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-MILLING"
+            ],
+            "answer": "A number 204 Woodruff key has a diameter of 4/8 or 1/2 inch and a width of 2/32 or 1/16 inch."
+          },
+          "M27": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.2768,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-GRINDING"
+            ],
+            "answer": "The usual work speed range for cylindrical grinding is 60 to 100 SFPM. This range is based on factors such as the material's rigidity, the size of the workpiece, and the diameter of the wheel."
+          },
+          "M28": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.3416,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-SAWING"
+            ],
+            "answer": "The length of the stroke of most power hacksaws is between 4 and 10 inches, depending upon the size of the machine. On machines with an adjustable stroke, the wider the stock being cut, the shorter the stroke to prevent the blade holders from hitting the stock."
+          },
+          "M29": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.2384,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-SAWING"
+            ],
+            "answer": "To perform polishing on a bandsaw, move the polishing bands at speeds between 75 and 260 FPM. The faster speeds are used for softer materials and the slower speeds are used for harder materials."
+          },
+          "M30": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.2372,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-SAWING"
+            ],
+            "answer": "A power hacksaw with mechanical feed can typically be regulated to feed the saw downward from 0.001 to 0.025 inch per stroke, depending upon the type and size of the material to be cut."
+          },
+          "M31": {
+            "substring_match": null,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": 0.0,
+            "n_tool_calls": 0,
+            "latency_s": 0.2663,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-BOLTS"
+            ],
+            "answer": "The FAA circular gives a torque value of 10,000 for M8 metric bolts in titanium. (Manual FAA Bolts \u00a77-9, rev 1B, 1998-09-08)"
+          },
+          "M32": {
+            "substring_match": null,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": 0.0,
+            "n_tool_calls": 0,
+            "latency_s": 0.1142,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-GEAR"
+            ],
+            "answer": "The hourly labor rate for overhauling a landing gear strut is $16."
+          },
+          "M33": {
+            "substring_match": null,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": 0.0,
+            "n_tool_calls": 0,
+            "latency_s": 0.0555,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-GEAR"
+            ],
+            "answer": "Insufficient evidence."
+          },
+          "M34": {
+            "substring_match": null,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": 0.0,
+            "n_tool_calls": 0,
+            "latency_s": 0.052,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-RIVETS"
+            ],
+            "answer": "Insufficient evidence."
+          },
+          "M35": {
+            "substring_match": null,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": 0.0,
+            "n_tool_calls": 0,
+            "latency_s": 0.1611,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-ENGINES"
+            ],
+            "answer": "The phone number of the FAA office that approves propeller repairs is (800) 633-FAA."
+          }
+        }
+      }
+    }
+  }
+}

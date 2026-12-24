@@ -19,7 +19,7 @@ nvidia-smi                     # must list your GPU, driver and CUDA version
 
 Expected: a table with your GPU name, `Driver Version: 5xx.xx` and
 `CUDA Version: 12.x`. If `nvidia-smi` is missing, you can still run the CPU
-configs — the demo degrades honestly and records GPU rows as
+configs — the benchmark records GPU rows as
 `not_measured_on_this_host`.
 
 ## 2. Container runtime (optional but recommended)

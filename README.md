@@ -1,279 +1,129 @@
-# LocalRAG Hero Demo — Agentic Shop-Floor Assistant on a Single GPU Workstation
+# LocalRagHeroDemo
 
-A fully local, GPU-accelerated **agentic RAG** system for manufacturing
-maintenance and QA. It ingests a corpus of shop-floor documents — maintenance
-manuals, machine spec sheets, QA work instructions and incident/change notes —
-and answers natural-language technician questions through a tool-calling agent
-that returns **citation-grounded** answers ("per `MANUAL-CNC-07 §4`"). Inference
-is pluggable across local Hugging Face Transformers (CPU or CUDA), any
-OpenAI-compatible endpoint (vLLM / NVIDIA NIM), or a deterministic extractive
-fallback used in CI. It measures itself — retrieval recall/MRR, answer accuracy,
-citation precision, tokens/sec, time-to-first-token, p50/p95 latency and peak
-VRAM — and every number in this README comes from a JSON file this build produced.
+A question-answering assistant for maintenance manuals that runs on one machine, with no cloud calls. It searches the
+documents, answers with a citation such as `INC-2026-001`, prefers the newest revision, and says
+`INSUFFICIENT_EVIDENCE` when the documents do not hold the answer. It can answer with one search or through a
+tool-calling agent, and this repository measures both.
 
-> **Host honesty.** The build host is an Apple-Silicon Mac with **no NVIDIA GPU**.
-> CPU configs were run for real; GPU configs are reported as
-> `not_measured_on_this_host` with the reason. No tokens/sec, device name or VRAM
-> figure is fabricated anywhere in this repository.
+**Measured on:** speed and search on an NVIDIA RTX A5000 (24 GB) and its machine's CPU; answers on an NVIDIA A40 (48 GB). Models ran in PyTorch 2.8 or
+vLLM 0.10.0. Everything here fits in 24 GB.
 
----
+## Results
 
-## 60-second try it
+Two document sets, 35 questions each, of which 5 have no answer in the documents:
 
-```bash
-conda env create -f environment.yml && conda activate localrag   # python 3.11
-pip install -e ".[all]"
-make corpus index demo
-```
+- **Synthetic:** 40 short documents I wrote for an invented factory (204 chunks).
+- **Real manuals:** public-domain US Army and FAA manuals (1,163 chunks), with the expected page checked for each question.
 
-`make demo` builds the corpus and index (if needed) and answers five scripted
-shop-floor questions with Rich output, including a supersede case and a refusal
-case. To see the full agent trace:
+### Plain RAG against the agent
 
-```bash
-localrag ask "What is the current torque spec for the CNC-07 spindle clamp bolts?" --show-trace
-```
+| Documents | Model | Method | Correct answer | Right document cited | Correct refusals | p50 / p95 |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Real | Qwen2.5 7B | plain | **0.867** | **0.971** | 5 of 5 | 1.78 / 2.33 s |
+| Real | Qwen2.5 7B | agent | 0.850 | 0.886 | 3 of 5 | 4.42 / 6.57 s |
+| Real | Qwen2.5 0.5B | plain | 0.583 | 0.800 | 0 of 5 | 0.21 / 0.36 s |
+| Real | Qwen2.5 0.5B | agent | 0.567 | 0.829 | 3 of 5 | 0.63 / 1.09 s |
+| Synthetic | Qwen2.5 7B | plain | **0.900** | **0.814** | 5 of 5 | 1.38 / 2.01 s |
+| Synthetic | Qwen2.5 7B | agent | 0.817 | 0.757 | 5 of 5 | 3.85 / 5.82 s |
+| Synthetic | Qwen2.5 0.5B | plain | 0.767 | 0.600 | 0 of 5 | 0.25 / 0.32 s |
+| Synthetic | Qwen2.5 0.5B | agent | 0.733 | 0.714 | 5 of 5 | 0.66 / 1.33 s |
 
----
+**The agent did not earn its extra time.** With the 7B model it was no better overall and took more than twice as long. Its typical
+mistake is to look up a machine or a value and answer from that, without searching the documents.
 
-## Architecture
+It did well on the job it was built for: all 5 synthetic questions about replaced values were right, against 4 of 5 for plain RAG. That took a
+bug fix. The value lookup tool used to return the old value without saying it had been replaced, and the agent then got
+only 2 of 5.
 
-```
-  data/corpus/  (40 Markdown docs: manuals · specs · QA work instructions · incident notes)
-        │
-        ▼
-  section-aware chunker            keeps tables intact, emits citable §sections
-  (chunking.py)                    Chunk(doc_id, section, revision, effective_date, …)
-        │
-        ├──────────────► embeddings (sentence-transformers all-MiniLM-L6-v2, 384-d)
-        │                    │  cuda when available, else cpu; on-disk content-hash cache
-        │                    ▼
-        │              FAISS IndexFlatIP (L2-normalised; pure-numpy fallback)
-        │                    │
-        │                    ▼
-        └────────────► BM25 (rank_bm25) ──► reciprocal-rank fusion + recency/supersede boost
-                                                  │
-                                     ┌────────────▼────────────┐
-                                     │  agentic loop (ReAct)   │  max 4 tool calls,
-                                     │  search_docs            │  every step recorded
-                                     │  lookup_asset           │
-                                     │  get_spec_value         │
-                                     │  check_superseded       │
-                                     └────────────┬────────────┘
-                                                  ▼
-                                     grounding verifier  (every citation + number checked
-                                     (grounding.py)       against the retrieved chunks)
-                                                  ▼
-                                          answer + citations   (or INSUFFICIENT_EVIDENCE)
-                                                  ▲
-                                                  │  tokens from one of:
-   ┌──────────────────┬───────────────────────────┬──────────────────────────┬───────────────────┐
-   │ Transformers     │ OpenAI-compatible endpoint│ NVIDIA NIM container     │ Extractive        │
-   │ CPU fp32 / CUDA  │ vLLM  (/v1/chat/…)        │ (/v1/chat/…, NGC key)    │ (no weights, CI)  │
-   │ fp16             │                           │                          │                   │
-   └──────────────────┴───────────────────────────┴──────────────────────────┴───────────────────┘
-```
+The agent also helped the 0.5B model refuse questions it could not answer. That comes mostly from the fixed rules around it: the 0.5B model picked
+a valid tool itself in only 6% of questions, and the program's fallback plan did the rest.
 
-**Backend swap matrix**
+### Search
 
-| Backend | How to select | Where it runs | Notes |
-| --- | --- | --- | --- |
-| `transformers` | `--backend transformers` | Local CPU fp32 / CUDA fp16 | Qwen2.5-0.5B-Instruct default; real streaming TTFT |
-| `openai_compat` | `LOCALRAG_ENDPOINT=http://host:8000/v1` | vLLM server | `LOCALRAG_API_KEY` optional |
-| `openai_compat` (NIM) | same env vars, NIM image in compose | NVIDIA NIM container | identical agent path |
-| `extractive` | `--backend extractive` | anywhere | offline, deterministic, CI default |
-| `auto` | default | best available | endpoint → transformers → extractive |
+30 answerable questions, all-MiniLM-L6-v2 embeddings:
 
----
+| Method | Synthetic recall@5 | Synthetic MRR | Real recall@5 | Real MRR |
+| --- | ---: | ---: | ---: | ---: |
+| Dense (FAISS) | 0.900 | **0.729** | 0.933 | 0.747 |
+| Keyword (BM25) | **0.967** | 0.727 | **0.967** | **0.906** |
+| Hybrid | 0.933 | 0.704 | **0.967** | 0.853 |
 
-## How to run
+Plain keyword search won on the real manuals, where the questions share exact terms with the text. A GPU gave the same
+rankings as the CPU and built the real-manual index in 1.2 s instead of 11.5 s.
 
-**Step 0 — preflight (every environment):**
+### Speed
 
-```bash
-bash scripts/bringup_check.sh | tee results/bringup_report.txt
-localrag doctor | tee results/host_profile.txt
-```
+12 prompts, 3 repetitions after a warm-up:
 
-### Linux (native)
+| Setup | Model | Tokens/s, one request | Tokens/s, 4 at once | First token | p50 / p95 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Transformers, CPU | 0.5B | 23 | | 141 ms | 5.60 / 5.91 s |
+| Transformers, GPU | 0.5B | 51 | 183 | 27 ms | 2.51 / 2.86 s |
+| vLLM, GPU | 0.5B | 276 | 872 | 17 ms | 0.47 / 0.53 s |
+| vLLM, GPU | 7B | 43 | 165 | 37 ms | 2.99 / 3.06 s |
+
+Latency is for one request at a time. All result files, with every answer, are in [`results/gpu/`](results/gpu/).
+
+## What was checked and what was not
+
+| Checked | Not checked |
+| --- | --- |
+| Search, answers and speed on an NVIDIA GPU and a CPU | NVIDIA NIM: the code uses the same API as vLLM, but I never ran a NIM container |
+| Transformers and vLLM | TensorRT-LLM, more than one GPU, WSL2 |
+| CPU and GPU Docker images build and start on a Mac | The GPU image on an NVIDIA machine |
+| Test suite on a GPU machine and in CI | More than 4 requests at once |
+
+## Run it
 
 ```bash
 conda env create -f environment.yml && conda activate localrag
 pip install -e ".[all]"
-localrag corpus build && localrag index build
+make corpus index demo
 localrag ask "What is the current torque spec for the CNC-07 spindle clamp bolts?" --show-trace
 ```
 
-### Docker / Compose
+To use vLLM, start it and point the program at it:
 
 ```bash
-# GPU machine (needs nvidia-container-toolkit + a CUDA driver):
-docker build -t localrag-hero:gpu .
-docker run --rm --gpus all localrag-hero:gpu demo
-# or, with the optional vLLM endpoint service:
 docker compose --profile vllm up -d vllm
-
-# CPU-only machine:
-docker build -t localrag-hero:cpu --build-arg BASE=python:3.11-slim .
-docker run --rm localrag-hero:cpu demo
+export LOCALRAG_ENDPOINT=http://localhost:8000/v1
 ```
 
-To point the agent at a vLLM server or an **NVIDIA NIM** container, set
-`LOCALRAG_ENDPOINT` / `LOCALRAG_API_KEY` (see the NIM substitution block in
-`docker-compose.yml`).
+`make eval` and `make bench` repeat the measurements, and `make test` runs the tests. `--backend extractive` needs no model
+and is what CI uses. The Docker, WSL2 and driver steps are in [`docs/PLAYBOOK.md`](docs/PLAYBOOK.md).
 
-### Conda
+## How it works
 
-```bash
-conda env create -f environment.yml    # env "localrag", python 3.11
-conda activate localrag && pip install -e ".[all]"
-make corpus index demo
-```
+1. Documents are split by section, and each chunk keeps its document ID, revision and date.
+2. FAISS and BM25 each rank the chunks. The two rankings are merged, and replaced sections are moved down.
+3. Plain RAG sends the top chunks to the model. The agent lets the model choose up to four calls to `search_docs`,
+   `lookup_asset`, `get_spec_value` and `check_superseded`, with a fixed plan if the model does not name a valid tool.
+4. The program checks the citations and numbers in the answer against the chunks it retrieved.
 
-### WSL2
+## Limitations
 
-Install WSL2, install the **Windows** NVIDIA driver (never a driver inside the
-distro), enable Docker Desktop WSL integration, then follow Linux above. Full
-steps: [`scripts/wsl_setup.md`](scripts/wsl_setup.md).
+- 30 scored questions per set is few. One question moves a score by about 0.03, so small gaps mean little.
+- "Correct answer" looks for expected text such as `52 N·m`. A right answer in other words counts as wrong. I fixed one
+  such case, `15,000` against `15 000`, after seeing it in the results.
+- I wrote both question sets, so they may suit this search method.
+- "Right document cited" also counts citations the program adds by matching the answer to the chunks. The result files
+  list the citations the model wrote itself separately.
 
----
+## What I learned
 
-## Results
-
-All figures below were produced on the build host and are copied from the JSON in
-[`results/`](results/). Host profile: **Apple Silicon (arm64), macOS 27.0.1 /
-Darwin 27.0.0, Python 3.11.17, torch 2.14.1, MPS available, no NVIDIA GPU, NVML
-unavailable** (`results/host_profile.txt`). Index: **204 chunks, 384-d
-`all-MiniLM-L6-v2`, FAISS, built in 0.715 s**.
-
-### (a) Retrieval — dense vs BM25 vs hybrid
-
-Recall@k and MRR over the 30 answerable gold questions (the 5 refusal questions
-have no gold document and are excluded). Source: `results/retrieval_eval.json`.
-
-| Config | Recall@1 | Recall@3 | Recall@5 | MRR | Mean latency (ms) | P95 (ms) |
-| --- | --- | --- | --- | --- | --- | --- |
-| `dense_only` | 0.633 | 0.800 | 0.900 | **0.729** | 23.007 | 39.686 |
-| `bm25_only` | 0.567 | 0.867 | **0.967** | 0.727 | 0.558 | 0.730 |
-| `hybrid_rrf` | 0.533 | 0.867 | 0.933 | 0.704 | 0.694 | 1.000 |
-| `hybrid_rrf_recency` | 0.567 | 0.833 | 0.933 | 0.703 | 0.790 | 1.185 |
-
-**Honest note.** On this small synthetic corpus the best config by MRR is
-`dense_only` (0.729) and the best by recall@5 is `bm25_only` (0.967); the hybrid
-is competitive but not best. This is reported as measured, not tuned to look
-good. The one permitted fusion improvement (run 1 applied the supersede penalty to
-a whole document; run 2 targets only the superseded section) is recorded side by
-side in `results/retrieval_eval.md` — hybrid MRR rose from 0.506 to 0.703.
-
-### (b) Agentic vs naive RAG
-
-Over all 35 gold questions, per category. Sources:
-`results/agent_eval.json` / `results/agent_eval.md`.
-
-**Backend `transformers` (Qwen2.5-0.5B-Instruct, CPU fp32):**
-
-| Mode | Answer substring match | Citation precision | Expected-tool coverage | Correct refusal | Mean tool calls | Mean latency (s) |
-| --- | --- | --- | --- | --- | --- | --- |
-| **agentic** | 0.700 | **0.714** | 0.986 | **1.000** | 3.343 | 21.097 |
-| naive | 0.767 | 0.586 | 0.000 | 0.000 | 0.000 | 6.821 |
-
-**Backend `extractive` (offline, deterministic — the CI path):**
-
-| Mode | Answer substring match | Citation precision | Expected-tool coverage | Correct refusal | Mean tool calls | Mean latency (s) |
-| --- | --- | --- | --- | --- | --- | --- |
-| **agentic** | 0.933 | **0.795** | 0.986 | **1.000** | 3.286 | 0.004 |
-| naive | 0.867 | 0.610 | 0.000 | 0.200 | 0.000 | 0.001 |
-
-Per-category (agentic, transformers): lookup 0.400/0.650, numeric 0.750/0.375,
-multi_hop 1.000/0.857, supersede 0.800/0.900, refusal —/1.000 (answer match /
-citation precision).
-
-**Honest note.** The agentic loop wins clearly on **citation precision**
-(0.714 vs 0.586) and **correct-refusal** (1.000 vs 0.000), and covers the expected
-tools 98.6% of the time. On this tiny 0.5B model the naive baseline's *raw
-substring* score is occasionally higher (0.767 vs 0.700) because the agentic
-answer is more concise; the agentic advantage is accuracy of *provenance*, not
-verbosity. Both numbers are reported.
-
-### (c) Throughput / latency benchmark
-
-12-prompt shop-floor workload, 3 repetitions, 1 warm-up discarded. Source:
-`results/benchmarks.json` / `results/benchmarks.md`.
-
-| Config | Status | Device | tokens/s (mean ± stdev) | TTFT (s) | latency p50 / p95 (ms) | peak VRAM |
-| --- | --- | --- | --- | --- | --- | --- |
-| `extractive_cpu` | measured | cpu | 110411.286 ± 16313.453 | 0.000 | 0.019 / 0.026 | not_measured |
-| `hf_cpu_fp32` | measured | cpu | 22.081 ± 2.523 | 0.209 | 5602.794 / 9286.150 | not_measured |
-| `hf_cuda_fp16` | **not_measured_on_this_host** | — | — | — | — | — |
-| `hf_cuda_fp16_batch4` | **not_measured_on_this_host** | — | — | — | — | — |
-| `endpoint_vllm_or_nim` | **not_measured_on_this_host** | — | — | — | — | — |
-
-Skipped-config reasons: `hf_cuda_fp16` and `hf_cuda_fp16_batch4` —
-*"no CUDA device on this host"*; `endpoint_vllm_or_nim` — *"LOCALRAG_ENDPOINT is
-not set (no vLLM/NIM server configured)"*. Peak VRAM is `not_measured` because
-NVML is unavailable (`NVMLError_LibraryNotFound`). The `extractive_cpu` tokens/s
-is a real measured value but is not comparable to a neural backend — it is a
-rule-based span composer, not a token generator.
-
-### (d) Tests + coverage
-
-Source: `results/test_report.txt`.
-
-| Metric | Value |
-| --- | --- |
-| Tests collected / passed | 67 / 67 (`pytest -m "not slow"`) |
-| Coverage (`--cov=localrag`) | 68 % (1993 stmts, 635 missed) |
-| Lint | `ruff check .` → clean |
-
-### How these numbers were produced
-
-```bash
-conda activate localrag
-localrag corpus build                                   # 40 docs + 35 gold questions
-localrag index build                                    # 204 chunks → FAISS + BM25
-localrag eval retrieval --out results/retrieval_eval.json
-localrag eval agent --out results/agent_eval.json --backend transformers --backend extractive
-localrag bench run --out results/benchmarks.json
-localrag bench table
-bash scripts/bringup_check.sh | tee results/bringup_report.txt
-localrag doctor --out results/host_profile.txt
-make lint test > results/test_report.txt
-```
-
----
-
-## Limitations & next steps
-
-- **Small model.** The default local model is Qwen2.5-0.5B-Instruct — chosen so the
-  demo runs on one workstation. It is weakest on `lookup` and `numeric`
-  categories (answer match 0.40 / 0.75); a larger local model or a vLLM/NIM
-  endpoint will lift these.
-- **Synthetic corpus.** The 40 documents are fictional but internally consistent.
-  Real corpora will need format handling (PDF/DWG/IFC) and a domain-specific gold
-  set.
-- **Configs not measurable on this host.** All three GPU/endpoint configs were
-  recorded as `not_measured_on_this_host`; on a CUDA host they run unchanged, and
-  the harness will fill the same table.
-- **TensorRT-LLM left as a documented path.** For maximum single-GPU throughput,
-  an engine build via TensorRT-LLM behind the same OpenAI-compatible endpoint is
-  the next step; the agent and tools require no change.
-- **Better fusion.** The hybrid fusion could be improved (learned weights,
-  cross-encoder re-ranking); it was intentionally left at one principled iteration
-  and reported honestly.
-
-## Repository layout
-
-```
-localrag/     corpus · chunking · embeddings · index · retrieve · agent · backends ·
-              grounding · bench · telemetry · evaluate · cli · config
-config/       default.yaml (env-overridable via LOCALRAG_*)
-data/         corpus/ (40 docs) · gold/questions.jsonl (35 questions)
-results/      host_profile · retrieval_eval · agent_eval · benchmarks · bringup · test_report
-scripts/      bringup_check.sh · smoke_test.sh · wsl_setup.md
-docs/         ONE_PAGER.md · PLAYBOOK.md · DEMO_SCRIPT.md · USE_CASES.md
-tests/        67 tests (CPU-only, offline)
-```
+- **An agent needs a baseline.** I expected the tool-calling agent to win. Only by running plain RAG on the same questions did I
+  see that it was slower and, with the better model, less accurate.
+- **Check the tools before blaming the agent.** My first results had the 7B agent far behind, at 0.700. Reading its wrong answers
+  led me to a lookup tool that returned outdated values. With the tool fixed it reached 0.817.
+- **A fallback can hide what the model does.** The small model looked like a working agent until I counted how often it
+  chose a tool itself.
+- **Real models send bad input.** One passed `"k": "asset_manual"` to the search tool and crashed the whole evaluation. Tool errors now go
+  back to the model as text.
+- **Check the results, not the exit code.** My first vLLM run finished "successfully" with 35 errors in 35 questions
+  because the server had never started.
+- **Keyword search is hard to beat on technical manuals.** I would start with BM25 and make anything more complex prove
+  itself.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). The Army and FAA manual text is US government work in the public domain.

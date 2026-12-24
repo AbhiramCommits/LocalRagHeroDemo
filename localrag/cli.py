@@ -302,7 +302,9 @@ def eval_retrieval_cmd(
             previous = json.loads(Path(out).read_text(encoding="utf-8"))
         except Exception:
             previous = None
-    report = eval_retrieval(retriever, questions, out=out, settings=settings)
+    report = eval_retrieval(
+        retriever, questions, out=out, settings=settings, index_dir=index_dir
+    )
     md_path = write_retrieval_markdown(report, Path(out).with_suffix(".md"), previous=previous)
 
     table = Table(title="retrieval evaluation")

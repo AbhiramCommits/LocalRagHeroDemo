@@ -2,7 +2,18 @@
 
 from __future__ import annotations
 
+import pytest
+
 from localrag.telemetry import GpuMonitor, host_profile
+
+
+@pytest.fixture
+def no_gpu(monkeypatch):
+    """The skip tests must also pass on a machine that has a GPU."""
+    from localrag import bench
+
+    info = {**bench.torch_info(), "cuda_available": False}
+    monkeypatch.setattr(bench, "torch_info", lambda: info)
 
 
 def test_gpu_monitor_absent_degrades_without_raising():
@@ -38,7 +49,7 @@ def test_bench_runs_extractive_config(tmp_path, settings):
     assert (tmp_path / "bench.json").exists()
 
 
-def test_bench_skips_unsupported_configs(tmp_path, settings):
+def test_bench_skips_unsupported_configs(tmp_path, settings, no_gpu):
     from localrag.bench import run_bench
 
     report = run_bench(
@@ -54,7 +65,7 @@ def test_bench_skips_unsupported_configs(tmp_path, settings):
         assert report["configs"][config]["reason"]
 
 
-def test_bench_markdown_renders_skips(tmp_path, settings):
+def test_bench_markdown_renders_skips(tmp_path, settings, no_gpu):
     from localrag.bench import run_bench, write_bench_markdown
 
     report = run_bench(
@@ -65,3 +76,19 @@ def test_bench_markdown_renders_skips(tmp_path, settings):
     text = path.read_text(encoding="utf-8")
     assert "extractive_cpu" in text
     assert "not_measured_on_this_host" in text
+
+
+def test_batch_config_batches_distinct_prompts():
+    from localrag.backends import Generation, GenStats
+    from localrag.bench import _generate_all
+
+    seen = []
+
+    class Batched:
+        def generate_batch(self, prompts, max_tokens):
+            seen.append(prompts)
+            return [Generation("x", GenStats(completion_tokens=3)) for _ in prompts]
+
+    results = _generate_all(Batched(), [["a", "b"], ["c", "d"]], 8, 1)
+    assert seen == [["a", "b"], ["c", "d"]]
+    assert [len(latencies) for _, latencies, _ in results] == [2, 2]

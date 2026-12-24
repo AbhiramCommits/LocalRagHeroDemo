@@ -1,0 +1,1312 @@
+{
+  "generated_utc": "2026-12-24T03:11:50+00:00",
+  "n_questions": 35,
+  "backends": {
+    "extractive": {
+      "backend": "extractive",
+      "device": "cpu",
+      "agentic": {
+        "overall": {
+          "answer_substring_match": 0.9333,
+          "citation_precision": 0.7952,
+          "explicit_citation_precision": 0.0,
+          "llm_chose_a_tool": 0.0,
+          "errors": 0,
+          "p50_latency_s": 0.0075,
+          "p95_latency_s": 0.0097,
+          "expected_tool_coverage": 0.9857,
+          "mean_tool_calls": 3.2857,
+          "mean_latency_s": 0.015,
+          "n_questions": 35
+        },
+        "by_category": {
+          "lookup": {
+            "answer_substring_match": 0.9,
+            "citation_precision": 0.75,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 0.0083,
+            "p95_latency_s": 0.2643,
+            "expected_tool_coverage": 1.0,
+            "mean_tool_calls": 2.9,
+            "mean_latency_s": 0.0338,
+            "n_questions": 10
+          },
+          "multi_hop": {
+            "answer_substring_match": 0.8571,
+            "citation_precision": 0.7619,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 0.0068,
+            "p95_latency_s": 0.0085,
+            "expected_tool_coverage": 1.0,
+            "mean_tool_calls": 3.2857,
+            "mean_latency_s": 0.007,
+            "n_questions": 7
+          },
+          "numeric": {
+            "answer_substring_match": 1.0,
+            "citation_precision": 0.625,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 0.0088,
+            "p95_latency_s": 0.0093,
+            "expected_tool_coverage": 1.0,
+            "mean_tool_calls": 4.0,
+            "mean_latency_s": 0.0086,
+            "n_questions": 8
+          },
+          "refusal": {
+            "answer_substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 0.0066,
+            "p95_latency_s": 0.0086,
+            "expected_tool_coverage": 1.0,
+            "mean_tool_calls": 2.8,
+            "mean_latency_s": 0.0068,
+            "n_questions": 5
+          },
+          "supersede": {
+            "answer_substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 0.0073,
+            "p95_latency_s": 0.0086,
+            "expected_tool_coverage": 0.9,
+            "mean_tool_calls": 3.4,
+            "mean_latency_s": 0.0072,
+            "n_questions": 5
+          }
+        },
+        "correct_refusal_rate": 1.0,
+        "per_question": {
+          "Q01": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 2,
+            "latency_s": 0.2643,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CNC-07",
+              "MANUAL-DRLL-08",
+              "MANUAL-CNC-12",
+              "MANUAL-GRND-03"
+            ],
+            "answer": "| E-214 | Spindle over-temperature \u2014 front spindle bearing above 78 \u00b0C."
+          },
+          "Q02": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.0106,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CNC-07"
+            ],
+            "answer": "- **Coolant** \u2014 Check concentration 6\u20138 % with a refractometer and skim tramp oil."
+          },
+          "Q03": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.0097,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CNC-07"
+            ],
+            "answer": "- Lock out the 480 V main disconnect at MCC-4 before removing any way cover. - Wear safety glasses and cut-resistant gloves when handling HSK toolholders."
+          },
+          "Q04": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.006,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-003"
+            ],
+            "answer": "| Hole-position tolerance | 0.05 mm | 0.03 mm |"
+          },
+          "Q05": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0093,
+            "refused": false,
+            "cited_doc_ids": [
+              "QC-WI-001"
+            ],
+            "answer": "**Title:** Incoming raw-material verification (aluminium 6082-T6)"
+          },
+          "Q06": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.0083,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-PRS-02"
+            ],
+            "answer": "| E-318 | Hydraulic pressure loss \u2014 system pressure below 1800 PSI."
+          },
+          "Q07": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.0081,
+            "refused": false,
+            "cited_doc_ids": [
+              "SPEC-CNC-07"
+            ],
+            "answer": "| Max spindle speed | 15 000 RPM |"
+          },
+          "Q08": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0062,
+            "refused": false,
+            "cited_doc_ids": [
+              "QC-WI-009"
+            ],
+            "answer": "- **PASS:** Concentration 6\u20138 % and pH 8.5\u20139.5."
+          },
+          "Q09": {
+            "substring_match": 1.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.0069,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ROB-03"
+            ],
+            "answer": "**Asset:** ROB-03 \u2014 6-axis material-handling robot (NL-R20 (20 kg payload))"
+          },
+          "Q10": {
+            "substring_match": 1.0,
+            "citation_precision": 0.5,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.0085,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ASM-01",
+              "MANUAL-WELD-06"
+            ],
+            "answer": "| E-815 | Weld wire-feed fault \u2014 wire slip exceeds 5 % of commanded speed."
+          },
+          "Q11": {
+            "substring_match": 1.0,
+            "citation_precision": 0.5,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.0088,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CNC-12",
+              "SPEC-CNC-12"
+            ],
+            "answer": "| Turret clamp bolts | 38 | N\u00b7m |"
+          },
+          "Q12": {
+            "substring_match": 1.0,
+            "citation_precision": 0.5,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.0092,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CNC-07",
+              "SPEC-CNC-07"
+            ],
+            "answer": "| Drawbar force | 12 | kN |"
+          },
+          "Q13": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.0088,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-PRS-02"
+            ],
+            "answer": "- **Accumulator** \u2014 Check pre-charge at 1 450 PSI, \u00b130 PSI."
+          },
+          "Q14": {
+            "substring_match": 1.0,
+            "citation_precision": 0.5,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.0089,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-WELD-06",
+              "SPEC-WELD-06"
+            ],
+            "answer": "| Torch collar | 6 | N\u00b7m |"
+          },
+          "Q15": {
+            "substring_match": 1.0,
+            "citation_precision": 0.5,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.0078,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-LASER-02",
+              "SPEC-LASER-02"
+            ],
+            "answer": "| Lens cassette screws | 3 | N\u00b7m |"
+          },
+          "Q16": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.0075,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-DRLL-08"
+            ],
+            "answer": "| Collet nut | 55 | N\u00b7m | On the milling chuck."
+          },
+          "Q17": {
+            "substring_match": 1.0,
+            "citation_precision": 0.5,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.0085,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-GRND-03",
+              "SPEC-GRND-03"
+            ],
+            "answer": "| Wheel arbor nut | 95 | N\u00b7m |"
+          },
+          "Q18": {
+            "substring_match": 1.0,
+            "citation_precision": 0.5,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.0093,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CNC-07",
+              "MANUAL-DRLL-08"
+            ],
+            "answer": "- **Air supply** \u2014 Confirm 90\u2013110 PSI at the FRL unit and drain the water trap."
+          },
+          "Q19": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.0086,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-001"
+            ],
+            "answer": "| Spindle clamp bolts | 45 N\u00b7m | 52 N\u00b7m |"
+          },
+          "Q20": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.007,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-002"
+            ],
+            "answer": "| Hydraulic relief pressure | 2500 PSI | 2750 PSI |"
+          },
+          "Q21": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.5,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0059,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-003"
+            ],
+            "answer": "| Hole-position tolerance | 0.05 mm | 0.03 mm |"
+          },
+          "Q22": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.0073,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-004"
+            ],
+            "answer": "| Wire-feed drive-roll tension | 8 N | 11 N |"
+          },
+          "Q23": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.0073,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-008"
+            ],
+            "answer": "| Probe calibration interval | 90 days | 60 days |"
+          },
+          "Q24": {
+            "substring_match": 1.0,
+            "citation_precision": 0.3333333333333333,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.0085,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CNC-07",
+              "MANUAL-DRLL-08",
+              "MANUAL-CNC-12"
+            ],
+            "answer": "| E-214 | Spindle over-temperature \u2014 front spindle bearing above 78 \u00b0C."
+          },
+          "Q25": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.0068,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-006"
+            ],
+            "answer": "| Belt tension | 45 N | 58 N |"
+          },
+          "Q26": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.0074,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-005"
+            ],
+            "answer": "| Assist-gas (N2) pressure | 180 PSI | 210 PSI |"
+          },
+          "Q27": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.0074,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-007"
+            ],
+            "answer": "| Wheel-dressing interval | 40 h | 25 h |"
+          },
+          "Q28": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0059,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CMM-04"
+            ],
+            "answer": "| Stylus tip | 0.5 | N\u00b7m | Use the supplied torque driver."
+          },
+          "Q29": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 4,
+            "latency_s": 0.0065,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ASM-01"
+            ],
+            "answer": "| M8 safety-critical fasteners | 22 | N\u00b7m | Angle-controlled;"
+          },
+          "Q30": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 2,
+            "latency_s": 0.0062,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CMM-04",
+              "MANUAL-WELD-06",
+              "MANUAL-ROB-03",
+              "MANUAL-CNC-12"
+            ],
+            "answer": "| E-512 | Encoder communication loss \u2014 drive feedback timeout above 50 ms."
+          },
+          "Q31": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 1,
+            "latency_s": 0.0061,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "Q32": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 1,
+            "latency_s": 0.0059,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "Q33": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 4,
+            "latency_s": 0.0086,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "Q34": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 4,
+            "latency_s": 0.0068,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "Q35": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 4,
+            "latency_s": 0.0066,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          }
+        }
+      },
+      "naive": {
+        "overall": {
+          "answer_substring_match": 0.8667,
+          "citation_precision": 0.6095,
+          "explicit_citation_precision": 0.0,
+          "llm_chose_a_tool": 0.0,
+          "errors": 0,
+          "p50_latency_s": 0.001,
+          "p95_latency_s": 0.0012,
+          "expected_tool_coverage": 0.0,
+          "mean_tool_calls": 0.0,
+          "mean_latency_s": 0.001,
+          "n_questions": 35
+        },
+        "by_category": {
+          "lookup": {
+            "answer_substring_match": 0.8,
+            "citation_precision": 0.65,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 0.001,
+            "p95_latency_s": 0.0013,
+            "expected_tool_coverage": 0.0,
+            "mean_tool_calls": 0.0,
+            "mean_latency_s": 0.001,
+            "n_questions": 10
+          },
+          "multi_hop": {
+            "answer_substring_match": 0.8571,
+            "citation_precision": 0.7619,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 0.0011,
+            "p95_latency_s": 0.0014,
+            "expected_tool_coverage": 0.0,
+            "mean_tool_calls": 0.0,
+            "mean_latency_s": 0.0011,
+            "n_questions": 7
+          },
+          "numeric": {
+            "answer_substring_match": 0.875,
+            "citation_precision": 0.4375,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 0.0011,
+            "p95_latency_s": 0.0012,
+            "expected_tool_coverage": 0.0,
+            "mean_tool_calls": 0.0,
+            "mean_latency_s": 0.001,
+            "n_questions": 8
+          },
+          "refusal": {
+            "answer_substring_match": null,
+            "citation_precision": 0.2,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 0.0009,
+            "p95_latency_s": 0.001,
+            "expected_tool_coverage": 0.0,
+            "mean_tool_calls": 0.0,
+            "mean_latency_s": 0.0009,
+            "n_questions": 5
+          },
+          "supersede": {
+            "answer_substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 0.0009,
+            "p95_latency_s": 0.001,
+            "expected_tool_coverage": 0.0,
+            "mean_tool_calls": 0.0,
+            "mean_latency_s": 0.0009,
+            "n_questions": 5
+          }
+        },
+        "correct_refusal_rate": 0.2,
+        "per_question": {
+          "Q01": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0013,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-LASER-02"
+            ],
+            "answer": "| E-921 | Chiller refrigerant low \u2014 chiller return temperature above setpoint + 4 \u00b0C."
+          },
+          "Q02": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.001,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CNC-07"
+            ],
+            "answer": "- **Coolant** \u2014 Check concentration 6\u20138 % with a refractometer and skim tramp oil."
+          },
+          "Q03": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0011,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CNC-07"
+            ],
+            "answer": "- Lock out the 480 V main disconnect at MCC-4 before removing any way cover. - Wear safety glasses and cut-resistant gloves when handling HSK toolholders."
+          },
+          "Q04": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0009,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-003"
+            ],
+            "answer": "| Hole-position tolerance | 0.05 mm | 0.03 mm |"
+          },
+          "Q05": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0008,
+            "refused": false,
+            "cited_doc_ids": [
+              "QC-WI-001"
+            ],
+            "answer": "**Title:** Incoming raw-material verification (aluminium 6082-T6)"
+          },
+          "Q06": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0011,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-PRS-02"
+            ],
+            "answer": "| E-318 | Hydraulic pressure loss \u2014 system pressure below 1800 PSI."
+          },
+          "Q07": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.001,
+            "refused": false,
+            "cited_doc_ids": [
+              "SPEC-CNC-07"
+            ],
+            "answer": "| Max spindle speed | 15 000 RPM |"
+          },
+          "Q08": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0008,
+            "refused": false,
+            "cited_doc_ids": [
+              "QC-WI-009"
+            ],
+            "answer": "- **PASS:** Concentration 6\u20138 % and pH 8.5\u20139.5."
+          },
+          "Q09": {
+            "substring_match": 1.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.001,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ROB-03"
+            ],
+            "answer": "**Asset:** ROB-03 \u2014 6-axis material-handling robot (NL-R20 (20 kg payload))"
+          },
+          "Q10": {
+            "substring_match": 1.0,
+            "citation_precision": 0.5,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0011,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ASM-01",
+              "MANUAL-WELD-06"
+            ],
+            "answer": "| E-815 | Weld wire-feed fault \u2014 wire slip exceeds 5 % of commanded speed."
+          },
+          "Q11": {
+            "substring_match": 1.0,
+            "citation_precision": 0.5,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0012,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CNC-12",
+              "SPEC-CNC-12"
+            ],
+            "answer": "| Turret clamp bolts | 38 | N\u00b7m |"
+          },
+          "Q12": {
+            "substring_match": 1.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0011,
+            "refused": false,
+            "cited_doc_ids": [
+              "SPEC-CNC-07"
+            ],
+            "answer": "| Drawbar force | 12 | kN |"
+          },
+          "Q13": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0011,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-PRS-02"
+            ],
+            "answer": "- **Accumulator** \u2014 Check pre-charge at 1 450 PSI, \u00b130 PSI."
+          },
+          "Q14": {
+            "substring_match": 1.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0009,
+            "refused": false,
+            "cited_doc_ids": [
+              "SPEC-WELD-06"
+            ],
+            "answer": "| Torch collar | 6 | N\u00b7m |"
+          },
+          "Q15": {
+            "substring_match": 1.0,
+            "citation_precision": 0.5,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0009,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-LASER-02",
+              "SPEC-LASER-02"
+            ],
+            "answer": "| Lens cassette screws | 3 | N\u00b7m |"
+          },
+          "Q16": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0011,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-DRLL-08"
+            ],
+            "answer": "| Collet nut | 55 | N\u00b7m | On the milling chuck."
+          },
+          "Q17": {
+            "substring_match": 1.0,
+            "citation_precision": 0.5,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.001,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-GRND-03",
+              "SPEC-GRND-03"
+            ],
+            "answer": "| Wheel arbor nut | 95 | N\u00b7m |"
+          },
+          "Q18": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0011,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-PRS-02",
+              "MANUAL-WASH-01"
+            ],
+            "answer": "| E-101 | Coolant low-pressure trip \u2014 supply pressure below 20 PSI for more than 3 s. | E-318 | Hydraulic pressure loss \u2014 system pressure below 1800 PSI."
+          },
+          "Q19": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.001,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-001"
+            ],
+            "answer": "| Spindle clamp bolts | 45 N\u00b7m | 52 N\u00b7m |"
+          },
+          "Q20": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.001,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-002"
+            ],
+            "answer": "| Hydraulic relief pressure | 2500 PSI | 2750 PSI |"
+          },
+          "Q21": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0008,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-003"
+            ],
+            "answer": "| Hole-position tolerance | 0.05 mm | 0.03 mm |"
+          },
+          "Q22": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0009,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-004"
+            ],
+            "answer": "| Wire-feed drive-roll tension | 8 N | 11 N |"
+          },
+          "Q23": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0009,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-008"
+            ],
+            "answer": "| Probe calibration interval | 90 days | 60 days |"
+          },
+          "Q24": {
+            "substring_match": 1.0,
+            "citation_precision": 0.3333333333333333,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0014,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CNC-07",
+              "MANUAL-DRLL-08",
+              "MANUAL-CNC-12"
+            ],
+            "answer": "| E-214 | Spindle over-temperature \u2014 front spindle bearing above 78 \u00b0C."
+          },
+          "Q25": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.001,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-006"
+            ],
+            "answer": "| Belt tension | 45 N | 58 N |"
+          },
+          "Q26": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.001,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-005"
+            ],
+            "answer": "| Assist-gas (N2) pressure | 180 PSI | 210 PSI |"
+          },
+          "Q27": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.001,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-007"
+            ],
+            "answer": "| Wheel-dressing interval | 40 h | 25 h |"
+          },
+          "Q28": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0011,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CMM-04"
+            ],
+            "answer": "| Stylus tip | 0.5 | N\u00b7m | Use the supplied torque driver."
+          },
+          "Q29": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0011,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ASM-01"
+            ],
+            "answer": "| M8 safety-critical fasteners | 22 | N\u00b7m | Angle-controlled;"
+          },
+          "Q30": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0011,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CMM-04",
+              "MANUAL-WELD-06",
+              "MANUAL-ROB-03"
+            ],
+            "answer": "| E-512 | Encoder communication loss \u2014 drive feedback timeout above 50 ms."
+          },
+          "Q31": {
+            "substring_match": null,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": 0.0,
+            "n_tool_calls": 0,
+            "latency_s": 0.001,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-CMM-04"
+            ],
+            "answer": "| Stylus tip | 0.5 | N\u00b7m | Use the supplied torque driver."
+          },
+          "Q32": {
+            "substring_match": null,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": 0.0,
+            "n_tool_calls": 0,
+            "latency_s": 0.001,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ASM-01"
+            ],
+            "answer": "Main disconnect: **240 V** at MCC-4."
+          },
+          "Q33": {
+            "substring_match": null,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": 0.0,
+            "n_tool_calls": 0,
+            "latency_s": 0.0009,
+            "refused": false,
+            "cited_doc_ids": [
+              "INC-2026-001"
+            ],
+            "answer": "Effective immediately the spindle clamp bolts must be torqued to 52 N\u00b7m."
+          },
+          "Q34": {
+            "substring_match": null,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": 0.0,
+            "n_tool_calls": 0,
+            "latency_s": 0.0009,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-LASER-02"
+            ],
+            "answer": "| E-921 | Chiller refrigerant low \u2014 chiller return temperature above setpoint + 4 \u00b0C."
+          },
+          "Q35": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 0,
+            "latency_s": 0.0007,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          }
+        }
+      }
+    }
+  }
+}
