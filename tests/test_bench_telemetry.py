@@ -2,7 +2,18 @@
 
 from __future__ import annotations
 
+import pytest
+
 from localrag.telemetry import GpuMonitor, host_profile
+
+
+@pytest.fixture
+def no_gpu(monkeypatch):
+    """The skip tests must also pass on a machine that has a GPU."""
+    from localrag import bench
+
+    info = {**bench.torch_info(), "cuda_available": False}
+    monkeypatch.setattr(bench, "torch_info", lambda: info)
 
 
 def test_gpu_monitor_absent_degrades_without_raising():
@@ -38,7 +49,7 @@ def test_bench_runs_extractive_config(tmp_path, settings):
     assert (tmp_path / "bench.json").exists()
 
 
-def test_bench_skips_unsupported_configs(tmp_path, settings):
+def test_bench_skips_unsupported_configs(tmp_path, settings, no_gpu):
     from localrag.bench import run_bench
 
     report = run_bench(
@@ -54,7 +65,7 @@ def test_bench_skips_unsupported_configs(tmp_path, settings):
         assert report["configs"][config]["reason"]
 
 
-def test_bench_markdown_renders_skips(tmp_path, settings):
+def test_bench_markdown_renders_skips(tmp_path, settings, no_gpu):
     from localrag.bench import run_bench, write_bench_markdown
 
     report = run_bench(
