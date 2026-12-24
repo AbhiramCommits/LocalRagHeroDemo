@@ -24,6 +24,7 @@ def _normalize(text: str) -> str:
     for ch in _DOTS:
         text = text.replace(ch, ".")
     text = text.replace("\u00a0", " ").replace("\u202f", " ")
+    text = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", text)  # "15,000" -> "15000"
     text = text.replace("|", " ")
     # remove the space inside grouped numbers ("1 450" -> "1450")
     text = re.sub(r"(?<=\d)[ ](?=\d)", "", text)

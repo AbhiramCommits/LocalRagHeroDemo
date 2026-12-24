@@ -36,7 +36,7 @@ from .retrieve import Hit, HybridRetriever, load_retriever
 ASSET_RE = re.compile(r"\b([A-Z]{2,5}-\d{2})\b")
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
 _UNIT_RE = re.compile(
-    r"(\d+(?:[.,]\d+)?)\s*(?:\|\s*)?"
+    r"(\d{1,3}(?:[ ,]\d{3})+|\d+(?:[.,]\d+)?)\s*(?:\|\s*)?"
     r"(N·m|N\.m|n·m|kN|N\b|PSI|psi|mm|µm|um|°C|RPM|rpm|%|h\b|hr|hours?|days?|CFH|Hz|m/s|ms|µS/cm|L|kg|ton|A|V|W)"
 )
 MAX_K = 20  # most chunks one search may add to the prompt
@@ -237,10 +237,15 @@ class ShopFloorTools:
                 [],
             )
         _, line, chunk = best
-        m = _UNIT_RE.search(line)
-        value, unit = (m.group(1), m.group(2)) if m else ("", "")
-        obs = f"{asset} {line}\nvalue={value} unit={unit}\ncitation={chunk.citation()}"
-        return obs, [Hit(chunk=chunk, score=0.0)], [chunk.citation()]
+        values = "; ".join(f"{m.group(1)} {m.group(2)}" for m in _UNIT_RE.finditer(line))
+        obs = f"{asset} {line}\nvalues in this line: {values}\ncitation={chunk.citation()}"
+        chunks = [chunk]
+        for newer in self.retriever.chunks:
+            same_section = newer.supersedes_section in (None, "", chunk.section)
+            if newer.supersedes == chunk.doc_id and same_section and _UNIT_RE.search(newer.text):
+                obs += f"\nThis section was replaced by {newer.citation()}:\n{newer.text}"
+                chunks.append(newer)
+        return obs, [Hit(chunk=c, score=0.0) for c in chunks], [c.citation() for c in chunks]
 
     # -- 4. check_superseded -------------------------------------------- #
     def check_superseded(self, doc_id: str) -> tuple[str, list[Hit], list[str]]:
