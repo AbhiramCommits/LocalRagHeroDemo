@@ -1,0 +1,1180 @@
+{
+  "generated_utc": "2026-12-24T03:11:58+00:00",
+  "n_questions": 35,
+  "backends": {
+    "extractive": {
+      "backend": "extractive",
+      "device": "cpu",
+      "agentic": {
+        "overall": {
+          "answer_substring_match": 0.0333,
+          "citation_precision": 0.4857,
+          "explicit_citation_precision": 0.0,
+          "llm_chose_a_tool": 0.0,
+          "errors": 0,
+          "p50_latency_s": 0.0108,
+          "p95_latency_s": 0.0136,
+          "expected_tool_coverage": 1.0,
+          "mean_tool_calls": 1.0,
+          "mean_latency_s": 0.0186,
+          "n_questions": 35
+        },
+        "by_category": {
+          "lookup": {
+            "answer_substring_match": 0.0,
+            "citation_precision": 0.3333,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 0.0108,
+            "p95_latency_s": 0.0598,
+            "expected_tool_coverage": 1.0,
+            "mean_tool_calls": 1.0,
+            "mean_latency_s": 0.0189,
+            "n_questions": 6
+          },
+          "numeric": {
+            "answer_substring_match": 0.0417,
+            "citation_precision": 0.4583,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 0.0111,
+            "p95_latency_s": 0.0136,
+            "expected_tool_coverage": 1.0,
+            "mean_tool_calls": 1.0,
+            "mean_latency_s": 0.0202,
+            "n_questions": 24
+          },
+          "refusal": {
+            "answer_substring_match": null,
+            "citation_precision": 0.8,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 0.0106,
+            "p95_latency_s": 0.0115,
+            "expected_tool_coverage": 1.0,
+            "mean_tool_calls": 1.0,
+            "mean_latency_s": 0.0107,
+            "n_questions": 5
+          }
+        },
+        "correct_refusal_rate": 0.8,
+        "per_question": {
+          "M01": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.2317,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M02": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0136,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-LATHES"
+            ],
+            "answer": "For example, a thread with a designation M20 x 2.5 6g/6h is"
+          },
+          "M03": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0126,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-BOLTS"
+            ],
+            "answer": "The maximum combined height of provided washers are placed under the nut or"
+          },
+          "M04": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0598,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M05": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0109,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M06": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0123,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M07": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0101,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M08": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0108,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M09": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0103,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M10": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0103,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-CABLES"
+            ],
+            "answer": "broken wires strands. has one broken wire strand located in a critical"
+          },
+          "M11": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0112,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-ENGINES"
+            ],
+            "answer": "and pressurize the cylinder to 80 psi. obtain a reading of 20 psi on the regulator"
+          },
+          "M12": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.009,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M13": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0111,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-EXHAUST"
+            ],
+            "answer": "Exhaust system failures generally reach a maximum rate of failures, reach a maximum rate of occurrence"
+          },
+          "M14": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0101,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M15": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0108,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-GEAR"
+            ],
+            "answer": "A float that has undergone hull repairs should be tested by filling it with water when the aircraft is operated in salt water."
+          },
+          "M16": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0107,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-HYDRAULIC"
+            ],
+            "answer": "When a flexible hose has been repaired or (3) All flexible hose installations should"
+          },
+          "M17": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0098,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-HYDRAULIC"
+            ],
+            "answer": "(3) All flexible hose installations should hose."
+          },
+          "M18": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0088,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M19": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0108,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-DRILLING"
+            ],
+            "answer": "the hand feed lever of the drilling machine, while turning the drilling machine spindle."
+          },
+          "M20": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0134,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-LATHES"
+            ],
+            "answer": "the work would taper 1 mm in a distance of 20 mm. annotated on small diameter (d) will be 1 mm greater (d + )."
+          },
+          "M21": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0121,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-DRILLING"
+            ],
+            "answer": "The angle of the chisel edge to the lips is a the same angle, then the chisel edge (Figure 4-14) will not be"
+          },
+          "M22": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0111,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M23": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0108,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-LATHES"
+            ],
+            "answer": "especially good for thread cutting, tapping, deep hole drilling,"
+          },
+          "M24": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0096,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M25": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0112,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-MILLING"
+            ],
+            "answer": "uently, the index head spindle to make 1/40 of a turn; wheel, one turn of the index crank causes the worm, and"
+          },
+          "M26": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0111,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M27": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0107,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M28": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.012,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-PORTABLE"
+            ],
+            "answer": "power hacksaw blade of 18, 24, or 32 teeth per inch, will increase the amount of lift the hacksaw blade makes on"
+          },
+          "M29": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.0104,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M30": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": null,
+            "n_tool_calls": 1,
+            "latency_s": 0.012,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-SAWING"
+            ],
+            "answer": "Power hacksaw machines having a mechanical feed can changing the stroke or changing the speed, the feed can be"
+          },
+          "M31": {
+            "substring_match": null,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": 0.0,
+            "n_tool_calls": 1,
+            "latency_s": 0.0115,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-LATHES"
+            ],
+            "answer": "to 100 mm (see Table 7-8 in Appendix A). thread with an outside diameter of 5 mm and a pitch of 0.8"
+          },
+          "M32": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 1,
+            "latency_s": 0.0106,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M33": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 1,
+            "latency_s": 0.011,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M34": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 1,
+            "latency_s": 0.0102,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M35": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 1.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 1,
+            "latency_s": 0.0101,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          }
+        }
+      },
+      "naive": {
+        "overall": {
+          "answer_substring_match": 0.0667,
+          "citation_precision": 0.4857,
+          "explicit_citation_precision": 0.0,
+          "llm_chose_a_tool": 0.0,
+          "errors": 0,
+          "p50_latency_s": 0.0042,
+          "p95_latency_s": 0.0057,
+          "expected_tool_coverage": 0.0,
+          "mean_tool_calls": 0.0,
+          "mean_latency_s": 0.0043,
+          "n_questions": 35
+        },
+        "by_category": {
+          "lookup": {
+            "answer_substring_match": 0.0,
+            "citation_precision": 0.5,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 0.0041,
+            "p95_latency_s": 0.0046,
+            "expected_tool_coverage": 0.0,
+            "mean_tool_calls": 0.0,
+            "mean_latency_s": 0.004,
+            "n_questions": 6
+          },
+          "numeric": {
+            "answer_substring_match": 0.0833,
+            "citation_precision": 0.5,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 0.0045,
+            "p95_latency_s": 0.0059,
+            "expected_tool_coverage": 0.0,
+            "mean_tool_calls": 0.0,
+            "mean_latency_s": 0.0045,
+            "n_questions": 24
+          },
+          "refusal": {
+            "answer_substring_match": null,
+            "citation_precision": 0.4,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "errors": 0,
+            "p50_latency_s": 0.004,
+            "p95_latency_s": 0.0048,
+            "expected_tool_coverage": 0.0,
+            "mean_tool_calls": 0.0,
+            "mean_latency_s": 0.0041,
+            "n_questions": 5
+          }
+        },
+        "correct_refusal_rate": 0.4,
+        "per_question": {
+          "M01": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0048,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M02": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0059,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-LATHES"
+            ],
+            "answer": "For example, a thread with a designation M20 x 2.5 6g/6h is"
+          },
+          "M03": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0057,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-BOLTS"
+            ],
+            "answer": "The maximum combined height of provided washers are placed under the nut or"
+          },
+          "M04": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0033,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M05": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0037,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M06": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0042,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M07": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0032,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M08": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0045,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-SAFETYING"
+            ],
+            "answer": "(1/2 to 5/8 inch long) after the loop. vibration, safety wire must be tight after installation."
+          },
+          "M09": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0046,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-CABLES"
+            ],
+            "answer": "end is inside the sleeve, the splice may not secured in the cable loop after the splice has"
+          },
+          "M10": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0041,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-CABLES"
+            ],
+            "answer": "broken wires strands. has one broken wire strand located in a critical"
+          },
+          "M11": {
+            "substring_match": 1.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.005,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-ENGINES"
+            ],
+            "answer": "and pressurize the cylinder to 80 psi. obtain a reading of 20 psi on the regulator"
+          },
+          "M12": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0034,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M13": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0044,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-EXHAUST"
+            ],
+            "answer": "Exhaust system failures generally reach a maximum rate of failures, reach a maximum rate of occurrence"
+          },
+          "M14": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0032,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M15": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0045,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-GEAR"
+            ],
+            "answer": "A float that has undergone hull repairs should be tested by filling it with water when the aircraft is operated in salt water."
+          },
+          "M16": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0037,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-HYDRAULIC"
+            ],
+            "answer": "When a flexible hose has been repaired or (3) All flexible hose installations should"
+          },
+          "M17": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0041,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-HYDRAULIC"
+            ],
+            "answer": "(3) All flexible hose installations should hose."
+          },
+          "M18": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0031,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M19": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0046,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-DRILLING"
+            ],
+            "answer": "the hand feed lever of the drilling machine, while turning the drilling machine spindle."
+          },
+          "M20": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0059,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-LATHES"
+            ],
+            "answer": "the work would taper 1 mm in a distance of 20 mm. annotated on small diameter (d) will be 1 mm greater (d + )."
+          },
+          "M21": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0054,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-DRILLING"
+            ],
+            "answer": "The angle of the chisel edge to the lips is a the same angle, then the chisel edge (Figure 4-14) will not be"
+          },
+          "M22": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0041,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M23": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0042,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-LATHES"
+            ],
+            "answer": "especially good for thread cutting, tapping, deep hole drilling,"
+          },
+          "M24": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0035,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M25": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0057,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-MILLING"
+            ],
+            "answer": "uently, the index head spindle to make 1/40 of a turn; wheel, one turn of the index crank causes the worm, and"
+          },
+          "M26": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0044,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M27": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0038,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M28": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0051,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-PORTABLE"
+            ],
+            "answer": "power hacksaw blade of 18, 24, or 32 teeth per inch, will increase the amount of lift the hacksaw blade makes on"
+          },
+          "M29": {
+            "substring_match": 0.0,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0041,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M30": {
+            "substring_match": 0.0,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": 0.0,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": null,
+            "n_tool_calls": 0,
+            "latency_s": 0.0049,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-SAWING"
+            ],
+            "answer": "Power hacksaw machines having a mechanical feed can changing the stroke or changing the speed, the feed can be"
+          },
+          "M31": {
+            "substring_match": null,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": 0.0,
+            "n_tool_calls": 0,
+            "latency_s": 0.0045,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-LATHES"
+            ],
+            "answer": "to 100 mm (see Table 7-8 in Appendix A). thread with an outside diameter of 5 mm and a pitch of 0.8"
+          },
+          "M32": {
+            "substring_match": null,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": 0.0,
+            "n_tool_calls": 0,
+            "latency_s": 0.0048,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-FAA-GEAR"
+            ],
+            "answer": "LANDING GEAR."
+          },
+          "M33": {
+            "substring_match": null,
+            "citation_precision": 0.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": 0.0,
+            "n_tool_calls": 0,
+            "latency_s": 0.004,
+            "refused": false,
+            "cited_doc_ids": [
+              "MANUAL-ARMY-DRILLING"
+            ],
+            "answer": "Drilling depth is controlled by a depth-stop mechanism"
+          },
+          "M34": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 0,
+            "latency_s": 0.0034,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          },
+          "M35": {
+            "substring_match": null,
+            "citation_precision": 1.0,
+            "explicit_citation_precision": null,
+            "llm_chose_a_tool": 0.0,
+            "error": "",
+            "tool_coverage": 0.0,
+            "refusal_correct": 1.0,
+            "n_tool_calls": 0,
+            "latency_s": 0.0038,
+            "refused": true,
+            "cited_doc_ids": [],
+            "answer": "INSUFFICIENT_EVIDENCE"
+          }
+        }
+      }
+    }
+  }
+}

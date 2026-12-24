@@ -1,0 +1,1397 @@
+{
+  "generated_utc": "2026-12-24T02:41:23+00:00",
+  "k_values": [
+    1,
+    3,
+    5
+  ],
+  "n_questions_total": 35,
+  "n_questions_scored": 30,
+  "n_questions_skipped_no_gold": 5,
+  "best_config_by_mrr": "bm25_only",
+  "index_meta": {
+    "dim": 384,
+    "chunk_count": 1163,
+    "ann_backend": "faiss",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_backend": "sentence_transformers",
+    "device": "cpu",
+    "build_seconds": 11.468,
+    "corpus_dir": "data/corpus_manuals",
+    "created_utc": "2026-12-24T02:21:31+00:00",
+    "load_error": null
+  },
+  "query_device": "cpu",
+  "configs": {
+    "dense_only": {
+      "recall@1": 0.6333,
+      "recall@3": 0.9,
+      "recall@5": 0.9333,
+      "mrr": 0.7472,
+      "mean_latency_ms": 10.991,
+      "p50_latency_ms": 10.697,
+      "p95_latency_ms": 14.023,
+      "n_questions": 30
+    },
+    "bm25_only": {
+      "recall@1": 0.8667,
+      "recall@3": 0.9667,
+      "recall@5": 0.9667,
+      "mrr": 0.9056,
+      "mean_latency_ms": 4.036,
+      "p50_latency_ms": 3.85,
+      "p95_latency_ms": 6.119,
+      "n_questions": 30
+    },
+    "hybrid_rrf": {
+      "recall@1": 0.7667,
+      "recall@3": 0.9333,
+      "recall@5": 0.9667,
+      "mrr": 0.8528,
+      "mean_latency_ms": 16.54,
+      "p50_latency_ms": 16.47,
+      "p95_latency_ms": 19.088,
+      "n_questions": 30
+    },
+    "hybrid_rrf_recency": {
+      "recall@1": 0.7667,
+      "recall@3": 0.9333,
+      "recall@5": 0.9667,
+      "mrr": 0.8528,
+      "mean_latency_ms": 17.068,
+      "p50_latency_ms": 16.738,
+      "p95_latency_ms": 20.431,
+      "n_questions": 30
+    }
+  },
+  "per_question": {
+    "dense_only": {
+      "M01": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-BOLTS \u00a77-9 (rev 1B, 1998-09-08)"
+      },
+      "M02": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-BOLTS \u00a77-9 (rev 1B, 1998-09-08)"
+      },
+      "M03": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-NUTS"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-BOLTS \u00a77-5 (rev 1B, 1998-09-08)"
+      },
+      "M04": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-BOLTS \u00a77-6 (rev 1B, 1998-09-08)"
+      },
+      "M05": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-SAFETYING",
+          "MANUAL-FAA-BOLTS"
+        ],
+        "first_hit_rank": 3,
+        "top_citation": "MANUAL-FAA-BOLTS \u00a77-7 (rev 1B, 1998-09-08)"
+      },
+      "M06": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-NUTS"
+        ],
+        "first_hit_rank": 2,
+        "top_citation": "MANUAL-FAA-ENGINES \u00a78-5 (rev 1B, 1998-09-08)"
+      },
+      "M07": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-ENGINES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-NUTS \u00a77-12 (rev 1B, 1998-09-08)"
+      },
+      "M08": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-SAFETYING",
+          "MANUAL-FAA-SAFETYING",
+          "MANUAL-FAA-SAFETYING",
+          "MANUAL-FAA-SAFETYING",
+          "MANUAL-FAA-TURNBUCKLES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-SAFETYING \u00a77-21 (rev 1B, 1998-09-08)"
+      },
+      "M09": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES"
+        ],
+        "first_hit_rank": 4,
+        "top_citation": "MANUAL-FAA-CABLES \u00a77-32 (rev 1B, 1998-09-08)"
+      },
+      "M10": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-CABLES \u00a77-35 (rev 1B, 1998-09-08)"
+      },
+      "M11": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-ENGINES \u00a78-8 (rev 1B, 1998-09-08)"
+      },
+      "M12": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-ENGINES \u00a78-9 (rev 1B, 1998-09-08)"
+      },
+      "M13": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST"
+        ],
+        "first_hit_rank": 2,
+        "top_citation": "MANUAL-FAA-EXHAUST \u00a78-24 (rev 1B, 1998-09-08)"
+      },
+      "M14": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-EXHAUST \u00a78-24 (rev 1B, 1998-09-08)"
+      },
+      "M15": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-GEAR",
+          "MANUAL-FAA-GEAR",
+          "MANUAL-FAA-GEAR",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-HYDRAULIC"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-GEAR \u00a79-7 (rev 1B, 1998-09-08)"
+      },
+      "M16": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-HYDRAULIC \u00a79-19 (rev 1B, 1998-09-08)"
+      },
+      "M17": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-ARMY-PORTABLE",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-HYDRAULIC \u00a79-20 (rev 1B, 1998-09-08)"
+      },
+      "M18": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-HYDRAULIC \u00a79-20 (rev 1B, 1998-09-08)"
+      },
+      "M19": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING"
+        ],
+        "first_hit_rank": null,
+        "top_citation": "MANUAL-ARMY-DRILLING \u00a74-18 (rev 1996, 1996-10-04)"
+      },
+      "M20": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-DRILLING \u00a74-24 (rev 1996, 1996-10-04)"
+      },
+      "M21": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-GRINDING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-GRINDING",
+          "MANUAL-ARMY-DRILLING"
+        ],
+        "first_hit_rank": 2,
+        "top_citation": "MANUAL-ARMY-GRINDING \u00a75-20 (rev 1996, 1996-10-04)"
+      },
+      "M22": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES"
+        ],
+        "first_hit_rank": null,
+        "top_citation": "MANUAL-ARMY-LATHES \u00a77-49 (rev 1996, 1996-10-04)"
+      },
+      "M23": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-LATHES \u00a77-19 (rev 1996, 1996-10-04)"
+      },
+      "M24": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-LATHES"
+        ],
+        "first_hit_rank": 3,
+        "top_citation": "MANUAL-ARMY-LATHES \u00a77-49 (rev 1996, 1996-10-04)"
+      },
+      "M25": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING"
+        ],
+        "first_hit_rank": 3,
+        "top_citation": "MANUAL-ARMY-MILLING \u00a78-16 (rev 1996, 1996-10-04)"
+      },
+      "M26": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-MILLING \u00a78-26 (rev 1996, 1996-10-04)"
+      },
+      "M27": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-GRINDING",
+          "MANUAL-ARMY-GRINDING",
+          "MANUAL-ARMY-GRINDING",
+          "MANUAL-ARMY-GRINDING",
+          "MANUAL-ARMY-GRINDING"
+        ],
+        "first_hit_rank": 3,
+        "top_citation": "MANUAL-ARMY-GRINDING \u00a75-17 (rev 1996, 1996-10-04)"
+      },
+      "M28": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-PORTABLE",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING"
+        ],
+        "first_hit_rank": 3,
+        "top_citation": "MANUAL-ARMY-SAWING \u00a76-11 (rev 1996, 1996-10-04)"
+      },
+      "M29": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-SAWING \u00a76-18 (rev 1996, 1996-10-04)"
+      },
+      "M30": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-DRILLING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-SAWING \u00a76-12 (rev 1996, 1996-10-04)"
+      }
+    },
+    "bm25_only": {
+      "M01": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-HYDRAULIC"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-BOLTS \u00a77-9 (rev 1B, 1998-09-08)"
+      },
+      "M02": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-FAA-HYDRAULIC"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-BOLTS \u00a77-9 (rev 1B, 1998-09-08)"
+      },
+      "M03": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-NUTS"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-BOLTS \u00a77-5 (rev 1B, 1998-09-08)"
+      },
+      "M04": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-SAFETYING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-BOLTS \u00a77-6 (rev 1B, 1998-09-08)"
+      },
+      "M05": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-BOLTS \u00a77-6 (rev 1B, 1998-09-08)"
+      },
+      "M06": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-SAFETYING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-NUTS \u00a77-11 (rev 1B, 1998-09-08)"
+      },
+      "M07": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-NUTS"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-NUTS \u00a77-12 (rev 1B, 1998-09-08)"
+      },
+      "M08": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-SAFETYING",
+          "MANUAL-FAA-SAFETYING",
+          "MANUAL-FAA-SAFETYING",
+          "MANUAL-FAA-SAFETYING",
+          "MANUAL-FAA-TURNBUCKLES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-SAFETYING \u00a77-21 (rev 1B, 1998-09-08)"
+      },
+      "M09": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-CABLES \u00a77-30 (rev 1B, 1998-09-08)"
+      },
+      "M10": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-GEAR",
+          "MANUAL-FAA-GEAR"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-CABLES \u00a77-35 (rev 1B, 1998-09-08)"
+      },
+      "M11": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES"
+        ],
+        "first_hit_rank": 2,
+        "top_citation": "MANUAL-FAA-ENGINES \u00a78-7 (rev 1B, 1998-09-08)"
+      },
+      "M12": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-ENGINES \u00a78-9 (rev 1B, 1998-09-08)"
+      },
+      "M13": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-EXHAUST \u00a78-23 (rev 1B, 1998-09-08)"
+      },
+      "M14": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-EXHAUST \u00a78-24 (rev 1B, 1998-09-08)"
+      },
+      "M15": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-GEAR",
+          "MANUAL-FAA-GEAR",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-GEAR",
+          "MANUAL-FAA-FUEL"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-GEAR \u00a79-7 (rev 1B, 1998-09-08)"
+      },
+      "M16": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-HYDRAULIC \u00a79-19 (rev 1B, 1998-09-08)"
+      },
+      "M17": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-PORTABLE"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-HYDRAULIC \u00a79-20 (rev 1B, 1998-09-08)"
+      },
+      "M18": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-GEAR"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-HYDRAULIC \u00a79-20 (rev 1B, 1998-09-08)"
+      },
+      "M19": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-DRILLING \u00a74-23 (rev 1996, 1996-10-04)"
+      },
+      "M20": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-GRINDING",
+          "MANUAL-ARMY-LATHES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-DRILLING \u00a74-24 (rev 1996, 1996-10-04)"
+      },
+      "M21": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-DRILLING \u00a74-8 (rev 1996, 1996-10-04)"
+      },
+      "M22": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-DRILLING"
+        ],
+        "first_hit_rank": null,
+        "top_citation": "MANUAL-ARMY-MILLING \u00a78-11 (rev 1996, 1996-10-04)"
+      },
+      "M23": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-LATHES \u00a77-19 (rev 1996, 1996-10-04)"
+      },
+      "M24": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-LATHES \u00a77-56 (rev 1996, 1996-10-04)"
+      },
+      "M25": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING"
+        ],
+        "first_hit_rank": 3,
+        "top_citation": "MANUAL-ARMY-MILLING \u00a78-16 (rev 1996, 1996-10-04)"
+      },
+      "M26": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-MILLING \u00a78-26 (rev 1996, 1996-10-04)"
+      },
+      "M27": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-GRINDING",
+          "MANUAL-ARMY-GRINDING",
+          "MANUAL-ARMY-GRINDING",
+          "MANUAL-ARMY-GRINDING",
+          "MANUAL-ARMY-GRINDING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-GRINDING \u00a75-21 (rev 1996, 1996-10-04)"
+      },
+      "M28": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-PORTABLE",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-PORTABLE \u00a73-11 (rev 1996, 1996-10-04)"
+      },
+      "M29": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING"
+        ],
+        "first_hit_rank": 3,
+        "top_citation": "MANUAL-ARMY-SAWING \u00a76-8 (rev 1996, 1996-10-04)"
+      },
+      "M30": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-PORTABLE",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-SAWING \u00a76-12 (rev 1996, 1996-10-04)"
+      }
+    },
+    "hybrid_rrf": {
+      "M01": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-FAA-BOLTS"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-BOLTS \u00a77-9 (rev 1B, 1998-09-08)"
+      },
+      "M02": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-FAA-BOLTS"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-BOLTS \u00a77-9 (rev 1B, 1998-09-08)"
+      },
+      "M03": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-NUTS"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-BOLTS \u00a77-5 (rev 1B, 1998-09-08)"
+      },
+      "M04": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-HYDRAULIC"
+        ],
+        "first_hit_rank": 2,
+        "top_citation": "MANUAL-FAA-BOLTS \u00a77-7 (rev 1B, 1998-09-08)"
+      },
+      "M05": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-NUTS"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-BOLTS \u00a77-6 (rev 1B, 1998-09-08)"
+      },
+      "M06": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-NUTS"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-NUTS \u00a77-11 (rev 1B, 1998-09-08)"
+      },
+      "M07": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-ENGINES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-NUTS \u00a77-12 (rev 1B, 1998-09-08)"
+      },
+      "M08": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-SAFETYING",
+          "MANUAL-FAA-SAFETYING",
+          "MANUAL-FAA-SAFETYING",
+          "MANUAL-FAA-SAFETYING",
+          "MANUAL-FAA-TURNBUCKLES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-SAFETYING \u00a77-21 (rev 1B, 1998-09-08)"
+      },
+      "M09": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-CABLES \u00a77-30 (rev 1B, 1998-09-08)"
+      },
+      "M10": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-CABLES \u00a77-35 (rev 1B, 1998-09-08)"
+      },
+      "M11": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-ENGINES \u00a78-8 (rev 1B, 1998-09-08)"
+      },
+      "M12": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-ENGINES \u00a78-9 (rev 1B, 1998-09-08)"
+      },
+      "M13": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST"
+        ],
+        "first_hit_rank": 2,
+        "top_citation": "MANUAL-FAA-EXHAUST \u00a78-24 (rev 1B, 1998-09-08)"
+      },
+      "M14": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-EXHAUST \u00a78-24 (rev 1B, 1998-09-08)"
+      },
+      "M15": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-GEAR",
+          "MANUAL-FAA-GEAR",
+          "MANUAL-FAA-GEAR",
+          "MANUAL-FAA-GEAR",
+          "MANUAL-FAA-HYDRAULIC"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-GEAR \u00a79-7 (rev 1B, 1998-09-08)"
+      },
+      "M16": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-HYDRAULIC \u00a79-19 (rev 1B, 1998-09-08)"
+      },
+      "M17": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-ARMY-PORTABLE",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-HYDRAULIC \u00a79-20 (rev 1B, 1998-09-08)"
+      },
+      "M18": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-HYDRAULIC \u00a79-20 (rev 1B, 1998-09-08)"
+      },
+      "M19": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-DRILLING \u00a74-23 (rev 1996, 1996-10-04)"
+      },
+      "M20": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-GRINDING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-DRILLING \u00a74-24 (rev 1996, 1996-10-04)"
+      },
+      "M21": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-GRINDING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-DRILLING \u00a74-8 (rev 1996, 1996-10-04)"
+      },
+      "M22": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES"
+        ],
+        "first_hit_rank": null,
+        "top_citation": "MANUAL-ARMY-LATHES \u00a77-26 (rev 1996, 1996-10-04)"
+      },
+      "M23": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-LATHES \u00a77-19 (rev 1996, 1996-10-04)"
+      },
+      "M24": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-LATHES"
+        ],
+        "first_hit_rank": 2,
+        "top_citation": "MANUAL-ARMY-LATHES \u00a77-26 (rev 1996, 1996-10-04)"
+      },
+      "M25": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING"
+        ],
+        "first_hit_rank": 4,
+        "top_citation": "MANUAL-ARMY-MILLING \u00a78-16 (rev 1996, 1996-10-04)"
+      },
+      "M26": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-MILLING \u00a78-26 (rev 1996, 1996-10-04)"
+      },
+      "M27": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-GRINDING",
+          "MANUAL-ARMY-GRINDING",
+          "MANUAL-ARMY-GRINDING",
+          "MANUAL-ARMY-GRINDING",
+          "MANUAL-ARMY-GRINDING"
+        ],
+        "first_hit_rank": 2,
+        "top_citation": "MANUAL-ARMY-GRINDING \u00a75-17 (rev 1996, 1996-10-04)"
+      },
+      "M28": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-PORTABLE",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-PORTABLE"
+        ],
+        "first_hit_rank": 3,
+        "top_citation": "MANUAL-ARMY-SAWING \u00a76-11 (rev 1996, 1996-10-04)"
+      },
+      "M29": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-GRINDING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-SAWING \u00a76-18 (rev 1996, 1996-10-04)"
+      },
+      "M30": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-PORTABLE",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-SAWING \u00a76-12 (rev 1996, 1996-10-04)"
+      }
+    },
+    "hybrid_rrf_recency": {
+      "M01": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-ARMY-LATHES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-BOLTS \u00a77-9 (rev 1B, 1998-09-08)"
+      },
+      "M02": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-BOLTS \u00a77-9 (rev 1B, 1998-09-08)"
+      },
+      "M03": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-NUTS"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-BOLTS \u00a77-5 (rev 1B, 1998-09-08)"
+      },
+      "M04": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-HYDRAULIC"
+        ],
+        "first_hit_rank": 2,
+        "top_citation": "MANUAL-FAA-BOLTS \u00a77-7 (rev 1B, 1998-09-08)"
+      },
+      "M05": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-NUTS"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-BOLTS \u00a77-6 (rev 1B, 1998-09-08)"
+      },
+      "M06": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-NUTS"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-NUTS \u00a77-11 (rev 1B, 1998-09-08)"
+      },
+      "M07": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-NUTS",
+          "MANUAL-FAA-BOLTS",
+          "MANUAL-FAA-ENGINES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-NUTS \u00a77-12 (rev 1B, 1998-09-08)"
+      },
+      "M08": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-SAFETYING",
+          "MANUAL-FAA-SAFETYING",
+          "MANUAL-FAA-SAFETYING",
+          "MANUAL-FAA-SAFETYING",
+          "MANUAL-FAA-TURNBUCKLES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-SAFETYING \u00a77-21 (rev 1B, 1998-09-08)"
+      },
+      "M09": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-CABLES \u00a77-30 (rev 1B, 1998-09-08)"
+      },
+      "M10": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES",
+          "MANUAL-FAA-CABLES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-CABLES \u00a77-35 (rev 1B, 1998-09-08)"
+      },
+      "M11": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-ENGINES \u00a78-8 (rev 1B, 1998-09-08)"
+      },
+      "M12": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES",
+          "MANUAL-FAA-ENGINES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-ENGINES \u00a78-9 (rev 1B, 1998-09-08)"
+      },
+      "M13": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST"
+        ],
+        "first_hit_rank": 2,
+        "top_citation": "MANUAL-FAA-EXHAUST \u00a78-24 (rev 1B, 1998-09-08)"
+      },
+      "M14": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST",
+          "MANUAL-FAA-EXHAUST"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-EXHAUST \u00a78-24 (rev 1B, 1998-09-08)"
+      },
+      "M15": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-GEAR",
+          "MANUAL-FAA-GEAR",
+          "MANUAL-FAA-GEAR",
+          "MANUAL-FAA-GEAR",
+          "MANUAL-FAA-HYDRAULIC"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-GEAR \u00a79-7 (rev 1B, 1998-09-08)"
+      },
+      "M16": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-HYDRAULIC \u00a79-19 (rev 1B, 1998-09-08)"
+      },
+      "M17": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-HYDRAULIC \u00a79-20 (rev 1B, 1998-09-08)"
+      },
+      "M18": {
+        "retrieved_doc_ids": [
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC",
+          "MANUAL-FAA-HYDRAULIC"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-FAA-HYDRAULIC \u00a79-20 (rev 1B, 1998-09-08)"
+      },
+      "M19": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-DRILLING \u00a74-23 (rev 1996, 1996-10-04)"
+      },
+      "M20": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-GRINDING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-DRILLING \u00a74-24 (rev 1996, 1996-10-04)"
+      },
+      "M21": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-GRINDING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-DRILLING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-DRILLING \u00a74-8 (rev 1996, 1996-10-04)"
+      },
+      "M22": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES"
+        ],
+        "first_hit_rank": null,
+        "top_citation": "MANUAL-ARMY-LATHES \u00a77-26 (rev 1996, 1996-10-04)"
+      },
+      "M23": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-LATHES \u00a77-19 (rev 1996, 1996-10-04)"
+      },
+      "M24": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-LATHES",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-LATHES"
+        ],
+        "first_hit_rank": 2,
+        "top_citation": "MANUAL-ARMY-LATHES \u00a77-26 (rev 1996, 1996-10-04)"
+      },
+      "M25": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING"
+        ],
+        "first_hit_rank": 4,
+        "top_citation": "MANUAL-ARMY-MILLING \u00a78-16 (rev 1996, 1996-10-04)"
+      },
+      "M26": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING",
+          "MANUAL-ARMY-MILLING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-MILLING \u00a78-26 (rev 1996, 1996-10-04)"
+      },
+      "M27": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-GRINDING",
+          "MANUAL-ARMY-GRINDING",
+          "MANUAL-ARMY-GRINDING",
+          "MANUAL-ARMY-GRINDING",
+          "MANUAL-ARMY-GRINDING"
+        ],
+        "first_hit_rank": 2,
+        "top_citation": "MANUAL-ARMY-GRINDING \u00a75-17 (rev 1996, 1996-10-04)"
+      },
+      "M28": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-PORTABLE",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-PORTABLE"
+        ],
+        "first_hit_rank": 3,
+        "top_citation": "MANUAL-ARMY-SAWING \u00a76-11 (rev 1996, 1996-10-04)"
+      },
+      "M29": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-GRINDING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-SAWING \u00a76-18 (rev 1996, 1996-10-04)"
+      },
+      "M30": {
+        "retrieved_doc_ids": [
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-DRILLING",
+          "MANUAL-ARMY-PORTABLE",
+          "MANUAL-ARMY-SAWING",
+          "MANUAL-ARMY-SAWING"
+        ],
+        "first_hit_rank": 1,
+        "top_citation": "MANUAL-ARMY-SAWING \u00a76-12 (rev 1996, 1996-10-04)"
+      }
+    }
+  }
+}

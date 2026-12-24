@@ -27,47 +27,31 @@ against the chunks that were actually retrieved. Inference is pluggable: local
 Hugging Face Transformers (CPU or CUDA), any OpenAI-compatible endpoint
 (vLLM / **NVIDIA NIM**), or a deterministic extractive backend for CI.
 
-## Proof points (measured on the build host)
+## Results
 
-1. **Supersede reasoning, grounded and cited.** Asked for the *current* CNC-07
-   spindle-clamp torque, the agent returns **52 N·m citing `INC-2026-001`** — not
-   the stale 45 N·m in the manual. Agentic citation precision **0.714**
-   (Qwen2.5-0.5B on CPU) / **0.795** (extractive) versus **0.586 / 0.610** for a
-   naive single-shot RAG baseline, and **correct-refusal rate 1.00** versus
-   **0.00 / 0.20** for naive. The agent refuses the unanswerable questions.
+Measured on an NVIDIA RTX A5000 (24 GB) and an A40. Full tables are in the [README](../README.md).
 
-2. **Hybrid retrieval that works on a tiny index.** 204 chunks from 40 documents:
-   **recall@5 = 0.933 and MRR = 0.703** for the hybrid (recency-aware) config;
-   BM25 alone recalls **0.967 @5**; index build is **0.715 s**. Recall@1/@3/@5 and
-   MRR are reported for dense-only, BM25-only and hybrid, with the fusion
-   improvement (run 1 → run 2) recorded side by side.
-
-3. **Runs on one workstation, measured honestly.** Local Qwen2.5-0.5B-Instruct on
-   **CPU fp32 at 22.08 ± 2.52 tokens/s**, **TTFT 0.209 s**, **p95 latency
-   9.29 s** over a 12-prompt workload (3 reps, warm-up discarded). GPU configs
-   (`hf_cuda_fp16`, `hf_cuda_fp16_batch4`) and the `endpoint_vllm_or_nim` config
-   are recorded as **`not_measured_on_this_host`** with the reason (no CUDA device
-   / no endpoint) — no number is invented.
+1. **Answers on real manuals.** With Qwen2.5 7B on vLLM, plain RAG answered 0.867 of the questions about public Army and FAA
+   manuals correctly, cited the right document 0.971 of the time, and refused all 5 unanswerable questions.
+2. **The agent did not beat plain RAG overall.** With the same model it scored 0.850 on the real manuals and 0.817 on the synthetic
+   set (plain: 0.900), and took more than twice as long. It did get all 5 questions about replaced values right (plain: 4).
+3. **Search.** Keyword search (BM25) was best on the real manuals, with recall@5 of 0.967 and MRR of 0.906.
+4. **Speed.** vLLM served Qwen2.5 0.5B at 276 tokens/s for one request and 872 for four, and Qwen2.5 7B at 43 and 165.
+   Transformers on the CPU reached 23 tokens/s with the 0.5B model.
 
 ## Deployment footprint
 
 | Concern | What ships |
 | --- | --- |
-| Code | Python 3.11 package `localrag` (CLI: `localrag`), ~2 000 statements, 67 tests, 68 % coverage, ruff-clean. |
+| Code | Python 3.11 package `localrag` (CLI: `localrag`), with tests and lint in CI. |
 | Container | `Dockerfile` GPU default (`nvidia/cuda:12.4.1-runtime-ubuntu22.04`) + documented CPU path (`--build-arg BASE=python:3.11-slim`); **CPU image built and run on the build host (10.5 GB)**. |
 | Orchestration | `docker-compose.yml` with GPU device reservation and an optional vLLM service; drop-in NVIDIA NIM container documented with its env vars. |
 | One command | `make setup && make demo` (corpus → index → 5 scripted questions, Rich output). |
 | Bring-up | `scripts/bringup_check.sh` preflight (driver, toolkit, WSL2, disk, VRAM, HF cache) + `scripts/wsl_setup.md`. |
 | Measurement | Retrieval, agent, and throughput results written to `results/*.json` and `*.md`. |
 
-## What this proves about local, GPU-accelerated enterprise AI
+## What this shows
 
-- **A single workstation is enough** to run an agentic, citation-grounded RAG
-  assistant — no cloud round-trips, no data egress.
-- **The inference layer is portable**: the same agent and tools run against local
-  Transformers, vLLM, or an NVIDIA NIM container by changing a base URL and key.
-- **Revision-aware retrieval is the differentiator** for industrial documents:
-  the supersede logic is what lets a technician trust the answer.
-- **Measurement and honesty are designed in**, not bolted on: unsupported configs
-  are reported as not-measured, and every published figure traces to a JSON file
-  the build produced.
+- One 24 GB GPU is enough for a useful, cited assistant over private manuals.
+- The same code runs with Transformers and with vLLM. NVIDIA NIM uses the same API but has not been tested.
+- Plain RAG is the better default here. The agent is worth its time only for questions that depend on document revisions.
