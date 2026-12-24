@@ -39,6 +39,7 @@ _UNIT_RE = re.compile(
     r"(\d+(?:[.,]\d+)?)\s*(?:\|\s*)?"
     r"(N·m|N\.m|n·m|kN|N\b|PSI|psi|mm|µm|um|°C|RPM|rpm|%|h\b|hr|hours?|days?|CFH|Hz|m/s|ms|µS/cm|L|kg|ton|A|V|W)"
 )
+MAX_K = 20  # most chunks one search may add to the prompt
 REFUSAL = "INSUFFICIENT_EVIDENCE"
 
 TOOL_DESCRIPTIONS = {
@@ -472,24 +473,30 @@ class Agent:
         return steps[: self.settings.max_tool_calls]
 
     # ------------------------------------------------------------------ #
-    def _execute(self, tool: str, args: dict) -> tuple[ToolCall, list[Hit], list[str]]:
-        t0 = time.perf_counter()
+    def _call_tool(self, tool: str, args: dict) -> tuple[str, list[Hit], list[str]]:
         if tool == "search_docs":
-            obs, hits, cites = self.tools.search_docs(
-                args.get("query", ""),
-                int(args.get("k", self.settings.top_k)),
+            return self.tools.search_docs(
+                str(args.get("query", "")),
+                min(max(int(args.get("k", self.settings.top_k)), 1), MAX_K),
                 str(args.get("config", "hybrid_rrf_recency")),
             )
-        elif tool == "lookup_asset":
-            obs, hits, cites = self.tools.lookup_asset(str(args.get("asset_id", "")))
-        elif tool == "get_spec_value":
-            obs, hits, cites = self.tools.get_spec_value(
+        if tool == "lookup_asset":
+            return self.tools.lookup_asset(str(args.get("asset_id", "")))
+        if tool == "get_spec_value":
+            return self.tools.get_spec_value(
                 str(args.get("asset_id", "")), str(args.get("spec_name", ""))
             )
-        elif tool == "check_superseded":
-            obs, hits, cites = self.tools.check_superseded(str(args.get("doc_id", "")))
-        else:
-            obs, hits, cites = f"(unknown tool {tool})", [], []
+        if tool == "check_superseded":
+            return self.tools.check_superseded(str(args.get("doc_id", "")))
+        return f"(unknown tool {tool})", [], []
+
+    def _execute(self, tool: str, args: dict) -> tuple[ToolCall, list[Hit], list[str]]:
+        t0 = time.perf_counter()
+        try:
+            obs, hits, cites = self._call_tool(tool, args)
+        except (TypeError, ValueError) as exc:
+            # The model wrote these arguments. Tell it what was wrong instead of stopping.
+            obs, hits, cites = f"(invalid input for {tool}: {exc})", [], []
         sec = time.perf_counter() - t0
         return ToolCall(tool=tool, args=args, observation=obs, citations=cites,
                         n_chunks=len(hits), seconds=round(sec, 4)), hits, cites
