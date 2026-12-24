@@ -41,6 +41,7 @@ def eval_retrieval(
     k_values: tuple[int, ...] = (1, 3, 5),
     out: str | Path | None = None,
     settings: Settings | None = None,
+    index_dir: str | Path | None = None,
 ) -> dict:
     """Compute recall@k, MRR and mean latency for each retrieval config."""
     settings = settings or load_settings()
@@ -95,7 +96,7 @@ def eval_retrieval(
     retriever.cache_queries = cache_queries
 
     best = max(configs, key=lambda c: (results[c]["mrr"], results[c].get("recall@3", 0)))
-    index_meta_path = settings.path("index_dir") / "meta.json"
+    index_meta_path = Path(index_dir or settings.path("index_dir")) / "meta.json"
     index_meta = (
         json.loads(index_meta_path.read_text(encoding="utf-8"))
         if index_meta_path.exists()

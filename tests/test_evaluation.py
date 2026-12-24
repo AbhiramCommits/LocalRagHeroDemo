@@ -77,3 +77,9 @@ def test_endpoint_token_counts_come_from_the_server(stream_server, settings):
     assert gen.text == "45 N·m"
     assert (gen.stats.prompt_tokens, gen.stats.completion_tokens) == (7, 11)
     assert gen.stats.ttft_s is not None
+
+
+def test_retrieval_report_describes_the_index_it_used(tmp_path, retriever, settings):
+    (tmp_path / "meta.json").write_text('{"chunk_count": 7}', encoding="utf-8")
+    report = eval_retrieval(retriever, [], settings=settings, index_dir=tmp_path)
+    assert report["index_meta"] == {"chunk_count": 7}
