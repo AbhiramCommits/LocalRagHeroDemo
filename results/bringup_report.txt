@@ -11,7 +11,7 @@ host: Darwin 27.0.0 arm64   date: 2026-10-15T07:46:03Z
        remediation: sudo apt-get install -y nvidia-container-toolkit && sudo nvidia-ctk runtime configure --runtime=docker
 [SKIP] docker GPU smoke test skipped (no NVIDIA GPU)
 [PASS] not running under WSL
-[PASS] Hugging Face cache writable at /Users/abhiramkasireddi/.cache/huggingface
+[PASS] Hugging Face cache writable at ~/.cache/huggingface
 
 -------------------------------------------
 summary: 5 PASS, 0 FAIL, 3 SKIP
