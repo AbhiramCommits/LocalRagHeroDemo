@@ -126,7 +126,7 @@ fi
 # --- 7. Hugging Face cache ------------------------------------------------- #
 HF_DIR="${HF_HOME:-$HOME/.cache/huggingface}"
 if mkdir -p "$HF_DIR" 2>/dev/null && [ -w "$HF_DIR" ]; then
-    c_pass "Hugging Face cache writable at ${HF_DIR}"
+    c_pass "Hugging Face cache writable at ${HF_DIR/#$HOME/~}"
 else
     c_fail "Hugging Face cache not writable: ${HF_DIR}" \
            "export HF_HOME=/path/to/writable/dir and re-run" soft
